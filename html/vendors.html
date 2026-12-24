@@ -1,2 +1,114 @@
-<!doctype html>
-<html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=dashboard.html?page=vendors"><title>RCRUTR - Vendors</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RCRUTR - Vendors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/dashboard.css" rel="stylesheet">
+    <link href="../css/vendors.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-shell vendors-layout" id="dashboardShell">
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <a class="brand" href="dashboard.html?page=home" aria-label="RCRUTR home">
+                    <span class="brand-mark"><i class="bi bi-compass"></i></span>
+                    <span class="brand-name">RCRUTR</span>
+                </a>
+                <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+                    <i class="bi bi-layout-sidebar"></i>
+                </button>
+            </header>
+
+            <nav class="primary-nav" aria-label="Primary">
+                <a class="nav-item" href="dashboard.html?page=home" title="Home"><i class="bi bi-house-door"></i><span>Home</span></a>
+                <a class="nav-item" href="jobs.html" title="Jobs"><i class="bi bi-briefcase"></i><span>Jobs</span></a>
+                <a class="nav-item" href="candidates.html" title="Candidates"><i class="bi bi-person"></i><span>Candidates</span></a>
+                <a class="nav-item is-active" href="vendors.html" aria-current="page" title="Vendors"><i class="bi bi-truck"></i><span>Vendors</span></a>
+                <a class="nav-item" href="outreach.html" title="Email Outreach"><i class="bi bi-envelope"></i><span>Email Outreach</span></a>
+                <a class="nav-item" href="interviews.html" title="Interviews"><i class="bi bi-calendar-event"></i><span>Interviews</span></a>
+                <a class="nav-item" href="offers.html" title="Offers"><i class="bi bi-gift"></i><span>Offers</span></a>
+                <a class="nav-item" href="analytics.html" title="AI Analytics"><i class="bi bi-bar-chart"></i><span>AI Analytics</span></a>
+            </nav>
+
+            <div class="sidebar-extras">
+                <section class="active-jobs">
+                    <div class="section-heading">
+                        <h2>ACTIVE JOBS <span class="count-badge">3</span></h2>
+                        <a class="text-button" href="jobs.html">View All</a>
+                    </div>
+                    <a class="active-job-card" href="jobs.html">
+                        <strong>Senior Data Scientist</strong>
+                        <span class="job-meta">Austin, TX · Full-time</span>
+                        <span class="applicant-count">182</span>
+                    </a>
+                </section>
+                <section class="ai-notes">
+                    <i class="bi bi-stars notes-sparkle" aria-hidden="true"></i>
+                    <h2>AI Notes</h2>
+                    <p>Record interviews with instant AI summaries and briefs.</p>
+                    <button type="button" class="upgrade-button">Upgrade to PRO <span>→</span></button>
+                </section>
+            </div>
+
+            <footer class="account-footer">
+                <div class="user-avatar" aria-hidden="true">RD</div>
+                <div class="user-details"><strong>Renee Dalton</strong><span>Talent lead</span></div>
+                <button class="account-menu" type="button" aria-label="Account menu"><i class="bi bi-three-dots-vertical"></i></button>
+            </footer>
+        </aside>
+
+        <main class="main-content vendors-main">
+            <header class="vendors-header">
+                <div>
+                    <h1>Vendors &amp; Partners</h1>
+                    <p>Recruiting agencies, contract crews, and payroll partners in one directory.</p>
+                </div>
+                <button type="button" class="add-vendor-button"><i class="bi bi-plus-lg"></i> Add Vendor</button>
+            </header>
+            <div class="vendors-content">
+                <section class="vendor-metrics" aria-label="Vendor directory overview">
+                    <article class="vendor-metric">
+                        <div class="vendor-metric-heading"><span class="vendor-metric-icon blue"><i class="bi bi-buildings"></i></span><strong>Total<br>Vendors</strong><span class="metric-tag blue-tag">Directory</span></div>
+                        <b>8</b><p>Recruiting partners recorded locally</p>
+                    </article>
+                    <article class="vendor-metric">
+                        <div class="vendor-metric-heading"><span class="vendor-metric-icon purple"><i class="bi bi-handshake"></i></span><strong>Connected<br>Vendors</strong><span class="metric-tag green-tag">Live</span></div>
+                        <b>5</b><p>Actively submitting candidates</p>
+                    </article>
+                    <article class="vendor-metric">
+                        <div class="vendor-metric-heading"><span class="vendor-metric-icon green"><i class="bi bi-speedometer2"></i></span><strong>Avg Performance<br>Score</strong><span class="metric-tag amber-tag">Simulated</span></div>
+                        <b>81</b><p>Local demo calculation</p>
+                    </article>
+                    <article class="vendor-metric">
+                        <div class="vendor-metric-heading"><span class="vendor-metric-icon orange"><i class="bi bi-trophy"></i></span><strong>Placements</strong><span class="metric-tag blue-tag">Recorded</span></div>
+                        <b>6</b><p>Placements recorded in this workspace</p>
+                    </article>
+                </section>
+
+                <section class="vendor-directory" aria-label="Vendor directory">
+                    <div class="vendor-toolbar">
+                        <div class="vendor-tabs" role="tablist" aria-label="Filter vendors by status">
+                            <button class="vendor-tab is-active" type="button" role="tab" aria-selected="true" data-vendor-status="all">All <span>8</span></button>
+                            <button class="vendor-tab" type="button" role="tab" aria-selected="false" data-vendor-status="connected">Connected <span>5</span></button>
+                            <button class="vendor-tab" type="button" role="tab" aria-selected="false" data-vendor-status="paused">Paused <span>1</span></button>
+                            <button class="vendor-tab" type="button" role="tab" aria-selected="false" data-vendor-status="review">In Review <span>2</span></button>
+                        </div>
+                        <div class="vendor-controls">
+                            <label class="specialty-select"><span class="visually-hidden">Filter by specialty</span><select id="specialtyFilter"><option value="">All specialties</option></select><i class="bi bi-chevron-down"></i></label>
+                            <label class="vendor-search"><i class="bi bi-search"></i><input type="search" id="vendorSearch" placeholder="Search by company, contact, or specialty..." aria-label="Search vendors"></label>
+                        </div>
+                    </div>
+                    <div class="vendor-list" id="vendorList" aria-live="polite"></div>
+                    <p class="vendor-empty" id="vendorEmpty" hidden>No vendors match those filters.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="../script/vendors.js"></script>
+</body>
+</html>

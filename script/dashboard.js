@@ -38,22 +38,6 @@ document.querySelector(".role-grid").addEventListener("click", function(event) {
 });
 
 const pages = {
-    vendors: {
-        title: "Vendors",
-        eyebrow: "PARTNERS",
-        icon: "truck",
-        action: "Add vendor",
-        stats: [["Partners", "18"], ["Active contracts", "9"], ["Placements", "53"]],
-        body: `
-            <div class="section-card">
-                <div class="card-toolbar"><h2>Agency partners</h2><button type="button" class="filter-button"><i class="bi bi-sliders"></i> Filter</button></div>
-                <div class="vendor-grid">
-                    <article class="vendor-card"><span class="vendor-icon"><i class="bi bi-buildings"></i></span><div><strong>Northstar Talent</strong><small>Technology · 4 active roles</small></div><span class="status-pill active">Preferred</span></article>
-                    <article class="vendor-card"><span class="vendor-icon"><i class="bi bi-people"></i></span><div><strong>Vector Recruiting</strong><small>Executive · 2 active roles</small></div><span class="status-pill review">Standard</span></article>
-                    <article class="vendor-card"><span class="vendor-icon"><i class="bi bi-globe2"></i></span><div><strong>Global Hire</strong><small>Remote talent · 3 active roles</small></div><span class="status-pill active">Preferred</span></article>
-                </div>
-            </div>`
-    },
     outreach: {
         title: "Email Outreach",
         eyebrow: "ENGAGEMENT",
@@ -155,7 +139,7 @@ function renderPage(pageName) {
 
 function routeFromUrl() {
     const pageName = new URLSearchParams(window.location.search).get("page") || "home";
-    if (pageName === "jobs" || pageName === "candidates") {
+    if (pageName === "jobs" || pageName === "candidates" || pageName === "vendors") {
         window.location.replace(pageName + ".html");
         return;
     }
