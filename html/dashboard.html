@@ -2,10 +2,125 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>RCRUTR - Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/dashboard.css" rel="stylesheet">
 </head>
 <body>
-    
+    <div class="dashboard-shell" id="dashboardShell">
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <a class="brand" href="#home" aria-label="RCRUTR home">
+                    <span class="brand-mark"><i class="bi bi-compass"></i></span>
+                    <span class="brand-name">RCRUTR</span>
+                </a>
+                <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+                    <i class="bi bi-layout-sidebar"></i>
+                </button>
+            </header>
+
+            <nav class="primary-nav" aria-label="Primary">
+                <button class="nav-item is-active" type="button" aria-current="page" title="Home"><i class="bi bi-house-door"></i><span>Home</span></button>
+                <button class="nav-item" type="button" title="Jobs"><i class="bi bi-briefcase"></i><span>Jobs</span></button>
+                <button class="nav-item" type="button" title="Candidates"><i class="bi bi-person"></i><span>Candidates</span></button>
+                <button class="nav-item" type="button" title="Vendors"><i class="bi bi-truck"></i><span>Vendors</span></button>
+                <button class="nav-item" type="button" title="Email Outreach"><i class="bi bi-envelope"></i><span>Email Outreach</span></button>
+                <button class="nav-item" type="button" title="Interviews"><i class="bi bi-calendar-event"></i><span>Interviews</span></button>
+                <button class="nav-item" type="button" title="Offers"><i class="bi bi-gift"></i><span>Offers</span></button>
+                <button class="nav-item" type="button" title="AI Analytics"><i class="bi bi-bar-chart"></i><span>AI Analytics</span></button>
+            </nav>
+
+            <div class="sidebar-extras">
+                <section class="active-jobs">
+                    <div class="section-heading">
+                        <h2>ACTIVE JOBS <span class="count-badge">3</span></h2>
+                        <button type="button" class="text-button">View All</button>
+                    </div>
+                    <button type="button" class="active-job-card">
+                        <strong>Senior Data Scientist</strong>
+                        <span class="job-meta">Austin, TX · Full-time</span>
+                        <span class="applicant-count">182</span>
+                    </button>
+                </section>
+
+                <section class="ai-notes">
+                    <i class="bi bi-stars notes-sparkle" aria-hidden="true"></i>
+                    <h2>AI Notes</h2>
+                    <p>Record interviews with instant AI summaries and briefs.</p>
+                    <button type="button" class="upgrade-button">Upgrade to PRO <span>→</span></button>
+                </section>
+            </div>
+
+            <footer class="account-footer">
+                <div class="user-avatar" aria-hidden="true">RD</div>
+                <div class="user-details"><strong>Renee Dalton</strong><span>Talent lead</span></div>
+                <button class="account-menu" type="button" aria-label="Account menu"><i class="bi bi-three-dots-vertical"></i></button>
+            </footer>
+        </aside>
+
+        <main class="main-content" id="home">
+            <div class="orbit orbit-one" aria-hidden="true"></div>
+            <div class="orbit orbit-two" aria-hidden="true"></div>
+            <section class="home-content">
+                <div class="hero-orb" aria-hidden="true"></div>
+                <h1>Let's find the right people.</h1>
+                <p class="hero-description">Describe your ideal candidate naturally, and we'll find the right people.</p>
+
+                <div class="search-composer">
+                    <div class="search-tabs" role="group" aria-label="Candidate search mode">
+                        <button class="search-tab is-active" type="button" aria-pressed="true"><i class="bi bi-stars"></i>Describe in words</button>
+                        <button class="search-tab" type="button" aria-pressed="false"><i class="bi bi-sliders"></i>Use filters</button>
+                        <button class="search-tab" type="button" aria-pressed="false"><i class="bi bi-file-earmark-text"></i>Job description</button>
+                    </div>
+                    <label class="visually-hidden" for="candidateQuery">Describe your ideal candidate</label>
+                    <textarea id="candidateQuery" placeholder="e.g." rows="4"></textarea>
+
+                    <div class="composer-footer">
+                        <div class="connected-sources">
+                            <div class="sources-heading">6 connected sources <button type="button" class="text-button">Add New</button></div>
+                            <div class="source-list" aria-label="Connected sources">
+                                <span class="source-logo linkedin" title="LinkedIn">in</span>
+                                <span class="source-logo gmail" title="Gmail">M</span>
+                                <span class="source-logo facebook" title="Facebook">f</span>
+                                <span class="source-logo drive" title="Google Drive"></span>
+                                <span class="source-logo notion" title="Notion">N</span>
+                                <span class="source-logo pin" title="Pinpoint">P</span>
+                            </div>
+                        </div>
+                        <div class="composer-actions">
+                            <button type="button" class="icon-button" aria-label="Use microphone"><i class="bi bi-mic"></i></button>
+                            <button type="button" class="find-button">Find Candidates <i class="bi bi-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="calibrated-roles">
+                    <h2>Or select a calibrated role</h2>
+                    <div class="role-grid">
+                        <button class="role-card" type="button" data-prompt="Lead Data Scientist">
+                            <strong>Lead Data Scientist</strong>
+                            <span class="role-meta">Req #DS-104 · $180k–$210k</span>
+                            <span class="role-tags"><span>PyTorch</span><span>Ray Clusters</span><span>Texas Metro</span></span>
+                        </button>
+                        <button class="role-card" type="button" data-prompt="Staff Infrastructure Engineer">
+                            <strong>Staff Infra Engineer</strong>
+                            <span class="role-meta">Req #ENG-082 · $190k–$225k</span>
+                            <span class="role-tags"><span>Kubernetes</span><span>Terraform</span><span>AWS Multi-Region</span></span>
+                        </button>
+                        <button class="role-card" type="button" data-prompt="Director of ML Platform">
+                            <strong>Director of ML Platform</strong>
+                            <span class="role-meta">Req #EXEC-004 · Executive</span>
+                            <span class="role-tags"><span>Distributed Inference</span><span>Team Leadership</span></span>
+                        </button>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+    <script src="../script/dashboard.js"></script>
 </body>
 </html>
