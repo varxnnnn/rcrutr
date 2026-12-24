@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="../css/login.css">
 </head>
 <body>
     <main class="container-fluid login-wrapper">
@@ -84,6 +84,25 @@
                             </p>
                         </div>
 
+                        <!-- Featured candidate -->
+                        <div class="info-card profile-spotlight">
+                            <svg class="spotlight-avatar" viewBox="0 0 48 48" aria-hidden="true">
+                                <circle cx="24" cy="24" r="24" fill="#e8eff8"/>
+                                <path d="M8 47c1-9 7-14 16-14s15 5 16 14" fill="#344a64"/>
+                                <ellipse cx="24" cy="23" rx="10" ry="12" fill="#d9a17f"/>
+                                <path d="M14 22c-1-10 4-16 11-16 8 0 12 7 10 17l-3-6c-5 1-9-1-12-4-1 4-3 7-6 9Z" fill="#49352d"/>
+                            </svg>
+                            <div class="spotlight-details">
+                                <strong>Amara Reyes</strong>
+                                <span class="spotlight-role">Senior Software Engineer · 5yrs</span>
+                                <div class="spotlight-skills">
+                                    <span>React</span>
+                                    <span>Node.js</span>
+                                    <span>AWS</span>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Recruitment CRM -->
                         <div class="info-card crm-card">
                             <h6>👥 Recruitment CRM</h6>
@@ -97,8 +116,15 @@
                         <div class="info-card analytics-card">
                             <h6>📊 Analytics</h6>
                             <p>Time to hire</p>
-                            <h5>12 days</h5>
-                            <span>↓ 42%</span>
+                            <div class="analytics-summary">
+                                <h5>12 days</h5>
+                                <span>↓ 42%</span>
+                                <svg class="analytics-chart" viewBox="0 0 100 36" role="img" aria-label="Time to hire trend is decreasing">
+                                    <path d="M3 5 22 11 41 9 60 19 79 17 97 29v4H3Z" fill="rgba(37, 149, 237, 0.12)"/>
+                                    <path d="M3 5 22 11 41 9 60 19 79 17 97 29" fill="none" stroke="#258de8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+                                    <circle cx="97" cy="29" r="3" fill="#18b78a"/>
+                                </svg>
+                            </div>
                         </div>
                     </div>
 
@@ -127,11 +153,21 @@
                         <!-- Social login buttons -->
                         <div class="social-buttons">
                             <button class="social-btn">
-                                <span class="google-icon">G</span>
+                                <svg class="social-icon" viewBox="0 0 48 48" aria-hidden="true">
+                                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
+                                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.4-4.55H24v9.02h12.94c-.58 2.96-2.25 5.47-4.72 7.16l7.62 5.9c4.45-4.1 7.14-10.14 7.14-17.53Z"/>
+                                    <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.9 23.9 0 0 0 0 21.56l7.98-6.19Z"/>
+                                    <path fill="#34A853" d="M24 48c6.48 0 11.94-2.13 15.92-5.78l-7.62-5.9c-2.13 1.43-4.86 2.28-8.3 2.28-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/>
+                                </svg>
                                 Continue with Google
                             </button>
                             <button class="social-btn">
-                                <span class="microsoft-icon">▦</span>
+                                <svg class="social-icon microsoft-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path fill="#F25022" d="M1 1h10v10H1z"/>
+                                    <path fill="#7FBA00" d="M13 1h10v10H13z"/>
+                                    <path fill="#00A4EF" d="M1 13h10v10H1z"/>
+                                    <path fill="#FFB900" d="M13 13h10v10H13z"/>
+                                </svg>
                                 Continue with Microsoft
                             </button>
                         </div>
@@ -150,6 +186,7 @@
                                 type="email"
                                 id="email"
                                 class="form-control"
+                                value="renee.dalton@rcrutr.ai"
                                 placeholder="name@company.com"
                                 required
                             >
@@ -178,6 +215,6 @@
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="login.js"></script>
+    <script src="../script/login.js"></script>
 </body>
 </html>

@@ -23,7 +23,7 @@ body {
 /* MAIN WRAPPER */
 
 .login-wrapper {
-    max-width: 1060px;
+    max-width: 1180px;
     height: 100vh;
     min-height: 0;
     display: flex;
@@ -260,19 +260,101 @@ body {
 
 .crm-card {
     width: 190px;
-    top: 20px;
+    top: 100px;
+    right: 5px;
+}
+
+.profile-spotlight {
+    top: 0;
     right: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 220px;
+    padding: 10px;
+    border-radius: 18px;
+}
+
+.spotlight-avatar {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.spotlight-details {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+.spotlight-details strong {
+    overflow: hidden;
+    color: #252d38;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.spotlight-role {
+    overflow: hidden;
+    color: #647184;
+    font-size: 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.spotlight-skills {
+    display: flex;
+    gap: 3px;
+    margin-top: 4px;
+}
+
+.spotlight-skills span {
+    padding: 2px 5px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #596677;
+    font-size: 7px;
+    line-height: 1.2;
 }
 
 .analytics-card {
     width: 200px;
-    bottom: -70px;
+    bottom: -20px;
     left: 43%;
 }
 
 .analytics-card h5 {
     font-size: 17px;
     font-weight: 700;
+}
+
+.analytics-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.2fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 6px;
+}
+
+.analytics-summary h5 {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.analytics-summary span {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.analytics-chart {
+    display: block;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    width: 100%;
+    height: 36px;
 }
 
 .analytics-card span {
@@ -305,32 +387,33 @@ body {
 /* RIGHT LOGIN SECTION */
 
 .login-panel {
-    height: calc(100vh - 48px);
+    height: calc(100vh - 80px);
     min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 35px 30px;
+    padding: 30px 20px;
     position: relative;
 }
 
 .login-content {
     width: 100%;
-    max-width: 350px;
+    max-width: 340px;
     margin: auto;
 }
 
 .login-content h2 {
     text-align: center;
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 700;
 }
 
 .login-description {
     text-align: center;
-    font-size: 14px;
+    font-size: 12px;
     color: #647184;
-    margin-top: 5px;
+    margin-top: 4px;
+    white-space: nowrap;
 }
 
 
@@ -339,33 +422,36 @@ body {
 .social-buttons {
     display: flex;
     gap: 10px;
-    margin-top: 28px;
+    margin-top: 24px;
 }
 
 .social-btn {
     flex: 1;
     min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    padding: 10px 8px;
+    gap: 7px;
+    padding: 9px 6px;
     border: 1px solid #eeeeee;
     background: white;
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 12px;
 }
 
-.google-icon {
-    color: #4285f4;
-    font-weight: 800;
-    font-size: 17px;
-    margin-right: 5px;
+.social-icon {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
 }
 
 .microsoft-icon {
-    color: #16a5e9;
-    font-size: 18px;
-    margin-right: 5px;
+    width: 15px;
+    height: 15px;
+    flex-basis: 15px;
 }
 
 
@@ -375,7 +461,7 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 28px 0;
+    margin: 24px 0;
 }
 
 .divider span {
@@ -392,18 +478,23 @@ body {
 
 /* EMAIL FORM */
 
+#loginForm label {
+    display: block;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
 .login-content label {
-    font-size: 12px;
+    font-size: 11px;
     color: #506174;
-    margin-bottom: 9px;
 }
 
 .login-content input {
-    height: 44px;
+    height: 36px;
     border: 1px solid #3798e6;
     border-radius: 12px;
-    font-size: 13px;
-    padding: 12px;
+    font-size: 12px;
+    padding: 10px;
 }
 
 .login-content input:focus {
@@ -416,19 +507,19 @@ body {
 
 .continue-btn {
     width: 100%;
-    margin-top: 20px;
-    padding: 11px;
+    margin-top: 12px;
+    padding: 8px;
     border: none;
     border-radius: 12px;
     background: linear-gradient(90deg, #2595ed, #1684df);
     color: white;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
 }
 
 .continue-btn span {
     margin-left: 10px;
-    font-size: 19px;
+    font-size: 18px;
 }
 
 
@@ -436,9 +527,9 @@ body {
 
 .request-access {
     text-align: center;
-    margin-top: 22px;
+    margin-top: 18px;
     color: #647184;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .request-access a,
@@ -476,7 +567,7 @@ body {
         height: calc(100vh - 80px);
         min-height: 0;
     }
-}
+ }
 
 @media (max-width: 576px) {
 
@@ -550,7 +641,7 @@ body {
     }
 
     .sourcing-card {
-        top: 45px;
+        top: 38px;
         padding: 15px;
         transform-origin: top left;
     }
@@ -571,15 +662,45 @@ body {
     }
 
     .assistant-card {
-        top: -20px;
+        top: -25px;
+        left: 36%;
+        width: 180px;
         transform-origin: top left;
     }
 
     .crm-card {
         top: 100px;
+        right: 12px;
         width: 170px;
         padding: 14px;
         transform-origin: top right;
+    }
+
+    .profile-spotlight {
+        right: 0;
+        width: 200px;
+        padding: 12px;
+        transform: scale(0.95);
+        transform-origin: top right;
+    }
+
+    .spotlight-avatar {
+        flex-basis: 44px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .spotlight-details strong {
+        font-size: 10px;
+    }
+
+    .spotlight-role {
+        font-size: 7px;
+    }
+
+    .spotlight-skills span {
+        padding: 2px 5px;
+        font-size: 7px;
     }
 
     .crm-card h6 {
@@ -591,15 +712,18 @@ body {
     }
 
     .candidate-card {
+        left: 2%;
         padding: 11px;
+        transform: scale(0.78);
         transform-origin: bottom left;
     }
 
     .analytics-card {
-        bottom: -70px;
-        left: 43%;
+        bottom: -32px;
+        left: 47%;
         width: 215px;
         padding: 9px;
+        transform: scale(0.65);
         transform-origin: bottom left;
     }
 
