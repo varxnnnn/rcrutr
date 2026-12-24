@@ -1,0 +1,29 @@
+.data-table { display: grid; }
+.table-row {
+    display: grid;
+    min-height: 58px;
+    grid-template-columns: 2fr 1.25fr .7fr .7fr;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    border-bottom: 1px solid #f0f3f7;
+    color: #65758a;
+    font-size: 11px;
+}
+.table-row:last-child { border-bottom: 0; }
+.table-row strong { color: #253143; font-size: 11px; }
+.table-head { min-height: 39px; color: #9aa4b3; font-size: 9px; font-weight: 700; text-transform: uppercase; }
+.status-pill {
+    width: fit-content;
+    padding: 5px 8px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: 600;
+}
+.status-pill.active { background: #eaf7ef; color: #26965a; }
+.status-pill.review { background: #fff4df; color: #b27a22; }
+.status-pill.pending { background: #edf3ff; color: #5378c7; }
+@media (max-width: 760px) {
+    .table-row { grid-template-columns: 1.7fr 1fr .55fr; }
+    .table-row span:nth-child(2) { display: none; }
+}

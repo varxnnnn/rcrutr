@@ -1,0 +1,25 @@
+.vendor-grid { display: grid; gap: 0; }
+.vendor-card {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #f0f3f7;
+}
+.vendor-card:last-child { border-bottom: 0; }
+.vendor-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+.vendor-card div { display: flex; flex: 1; flex-direction: column; gap: 4px; }
+.vendor-card strong { color: #253143; font-size: 11px; }
+.vendor-card small { color: #7a8799; font-size: 10px; }
+.vendor-icon { background: #eef4ff; color: #1683f8; font-size: 17px; }

@@ -1,0 +1,28 @@
+.schedule-list { display: grid; }
+.schedule-item {
+    display: grid;
+    min-height: 72px;
+    grid-template-columns: 64px 12px 1fr 56px;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    border-bottom: 1px solid #f0f3f7;
+}
+.schedule-item:last-child { border-bottom: 0; }
+.schedule-item time { color: #748198; font-size: 10px; }
+.timeline-dot { width: 8px; height: 8px; border-radius: 50%; }
+.timeline-dot.blue { background: #528de8; }
+.timeline-dot.violet { background: #8b72df; }
+.timeline-dot.coral { background: #df8e78; }
+.schedule-item div { display: flex; flex-direction: column; gap: 4px; }
+.schedule-item strong { color: #253143; font-size: 11px; }
+.schedule-item small { color: #7a8799; font-size: 10px; }
+.schedule-item button {
+    height: 32px;
+    border: 1px solid #dee7f3;
+    border-radius: 9px;
+    background: #fff;
+    color: #1683f8;
+    cursor: pointer;
+    font-size: 9px;
+}

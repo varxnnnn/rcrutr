@@ -54,6 +54,7 @@ button { color: inherit; }
     background: transparent;
     color: #56667b;
     cursor: pointer;
+    text-decoration: none;
     text-align: left;
 }
 .nav-item i { width: 17px; font-size: 16px; text-align: center; }

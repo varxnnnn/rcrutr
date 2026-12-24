@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="candidate-page">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RCRUTR - Candidates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/dashboard.css" rel="stylesheet">
+    <link href="../css/candidates.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-shell" id="dashboardShell">
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <a class="brand" href="dashboard.html?page=home" aria-label="RCRUTR home">
+                    <span class="brand-mark"><i class="bi bi-compass"></i></span>
+                    <span class="brand-name">RCRUTR</span>
+                </a>
+                <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+                    <i class="bi bi-layout-sidebar"></i>
+                </button>
+            </header>
+
+            <nav class="primary-nav" aria-label="Primary">
+                <a class="nav-item" href="dashboard.html?page=home" title="Home"><i class="bi bi-house-door"></i><span>Home</span></a>
+                <a class="nav-item" href="jobs.html" title="Jobs"><i class="bi bi-briefcase"></i><span>Jobs</span></a>
+                <a class="nav-item is-active" href="candidates.html" aria-current="page" title="Candidates"><i class="bi bi-person"></i><span>Candidates</span></a>
+                <a class="nav-item" href="vendors.html" title="Vendors"><i class="bi bi-truck"></i><span>Vendors</span></a>
+                <a class="nav-item" href="outreach.html" title="Email Outreach"><i class="bi bi-envelope"></i><span>Email Outreach</span></a>
+                <a class="nav-item" href="interviews.html" title="Interviews"><i class="bi bi-calendar-event"></i><span>Interviews</span></a>
+                <a class="nav-item" href="offers.html" title="Offers"><i class="bi bi-gift"></i><span>Offers</span></a>
+                <a class="nav-item" href="analytics.html" title="AI Analytics"><i class="bi bi-bar-chart"></i><span>AI Analytics</span></a>
+            </nav>
+
+            <div class="sidebar-extras">
+                <section class="active-jobs">
+                    <div class="section-heading">
+                        <h2>ACTIVE JOBS <span class="count-badge">3</span></h2>
+                        <a class="text-button" href="jobs.html">View All</a>
+                    </div>
+                    <a class="active-job-card" href="jobs.html">
+                        <strong>Senior Data Scientist</strong>
+                        <span class="job-meta">Austin, TX · Full-time</span>
+                        <span class="applicant-count">182</span>
+                    </a>
+                </section>
+                <section class="ai-notes">
+                    <i class="bi bi-stars notes-sparkle" aria-hidden="true"></i>
+                    <h2>AI Notes</h2>
+                    <p>Record interviews with instant AI summaries and briefs.</p>
+                    <button type="button" class="upgrade-button">Upgrade to PRO <span>→</span></button>
+                </section>
+            </div>
+
+            <footer class="account-footer">
+                <div class="user-avatar" aria-hidden="true">RD</div>
+                <div class="user-details"><strong>Renee Dalton</strong><span>Talent lead</span></div>
+                <button class="account-menu" type="button" aria-label="Account menu"><i class="bi bi-three-dots-vertical"></i></button>
+            </footer>
+        </aside>
+
+        <main class="main-content candidates-main">
+            <header class="candidates-header">
+                <div class="candidates-heading-row">
+                    <div>
+                        <h1>Candidates</h1>
+                        <p class="sync-status"><i class="bi bi-arrow-repeat"></i><span>All sources synchronized</span><span class="sync-divider"></span><span>Last synced 4 min ago</span><button type="button" id="syncNow">sync now</button></p>
+                    </div>
+                    <button type="button" class="add-candidate-button"><i class="bi bi-plus-lg"></i> Add Candidate</button>
+                </div>
+                <nav class="candidate-tabs" role="tablist" aria-label="Candidate stage">
+                    <button type="button" class="candidate-tab is-active" role="tab" aria-selected="true" data-stage="all">All Candidates <span>7</span></button>
+                    <button type="button" class="candidate-tab" role="tab" aria-selected="false" data-stage="screening">Screening <span>2</span></button>
+                    <button type="button" class="candidate-tab" role="tab" aria-selected="false" data-stage="technical">Technical Interviews <span>3</span></button>
+                    <button type="button" class="candidate-tab" role="tab" aria-selected="false" data-stage="offer">Offer <span>2</span></button>
+                </nav>
+            </header>
+
+            <section class="candidate-results" aria-label="Candidate results">
+                <div class="candidate-tools">
+                    <label class="select-all"><input type="checkbox" id="selectAllCandidates"><span>Select All</span></label>
+                    <div class="candidate-filters">
+                        <label class="candidate-search"><i class="bi bi-search"></i><input type="search" id="candidateSearch" placeholder="Search by candidate name, company..." aria-label="Search candidates"></label>
+                        <details class="candidate-filter-menu">
+                            <summary><i class="bi bi-funnel"></i> Filters</summary>
+                            <div class="candidate-filter-options">
+                                <label>Availability<select id="availabilityFilter"><option value="">All availability</option><option value="Open to work">Open to work</option><option value="Interview completed">Interview completed</option><option value="Executive clearance">Executive clearance</option><option value="Offer package ready">Offer package ready</option></select></label>
+                                <label>Location<select id="candidateLocationFilter"><option value="">All locations</option><option value="Austin, Texas">Austin, Texas</option><option value="Dallas, Texas">Dallas, Texas</option><option value="Seattle, Washington">Seattle, Washington</option></select></label>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+                <div class="candidate-list" id="candidateList" aria-live="polite"></div>
+                <p class="candidate-empty" id="candidateEmpty" hidden>No candidates match those filters.</p>
+            </section>
+        </main>
+    </div>
+    <script src="../script/candidates.js"></script>
+</body>
+</html>
