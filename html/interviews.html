@@ -1,2 +1,159 @@
-<!doctype html>
-<html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=dashboard.html?page=interviews"><title>RCRUTR - Interviews</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RCRUTR - Interviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/dashboard.css" rel="stylesheet">
+    <link href="../css/interviews.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-shell interviews-layout" id="dashboardShell">
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <a class="brand" href="dashboard.html?page=home" aria-label="RCRUTR home">
+                    <span class="brand-mark"><i class="bi bi-compass"></i></span>
+                    <span class="brand-name">RCRUTR</span>
+                </a>
+                <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+                    <i class="bi bi-layout-sidebar"></i>
+                </button>
+            </header>
+
+            <nav class="primary-nav" aria-label="Primary">
+                <a class="nav-item" href="dashboard.html?page=home" title="Home"><i class="bi bi-house-door"></i><span>Home</span></a>
+                <a class="nav-item" href="jobs.html" title="Jobs"><i class="bi bi-briefcase"></i><span>Jobs</span></a>
+                <a class="nav-item" href="candidates.html" title="Candidates"><i class="bi bi-person"></i><span>Candidates</span></a>
+                <a class="nav-item" href="vendors.html" title="Vendors"><i class="bi bi-truck"></i><span>Vendors</span></a>
+                <a class="nav-item" href="outreach.html" title="Email Outreach"><i class="bi bi-envelope"></i><span>Email Outreach</span></a>
+                <a class="nav-item is-active" href="interviews.html" aria-current="page" title="Interviews"><i class="bi bi-calendar-event"></i><span>Interviews</span></a>
+                <a class="nav-item" href="offers.html" title="Offers"><i class="bi bi-gift"></i><span>Offers</span></a>
+                <a class="nav-item" href="analytics.html" title="AI Analytics"><i class="bi bi-bar-chart"></i><span>AI Analytics</span></a>
+            </nav>
+
+            <div class="sidebar-extras">
+                <section class="active-jobs">
+                    <div class="section-heading">
+                        <h2>ACTIVE JOBS <span class="count-badge">3</span></h2>
+                        <a class="text-button" href="jobs.html">View All</a>
+                    </div>
+                    <a class="active-job-card" href="jobs.html">
+                        <strong>Senior Data Scientist</strong>
+                        <span class="job-meta">Austin, TX · Full-time</span>
+                        <span class="applicant-count">182</span>
+                    </a>
+                </section>
+                <section class="ai-notes">
+                    <i class="bi bi-stars notes-sparkle" aria-hidden="true"></i>
+                    <h2>AI Notes</h2>
+                    <p>Record interviews with instant AI summaries and briefs.</p>
+                    <button type="button" class="upgrade-button">Upgrade to PRO <span>→</span></button>
+                </section>
+            </div>
+
+            <footer class="account-footer">
+                <div class="user-avatar" aria-hidden="true">RD</div>
+                <div class="user-details"><strong>Renee Dalton</strong><span>Talent lead</span></div>
+                <button class="account-menu" type="button" aria-label="Account menu"><i class="bi bi-three-dots-vertical"></i></button>
+            </footer>
+        </aside>
+
+        <main class="main-content interviews-main">
+            <header class="interviews-header">
+                <div>
+                    <h1>Interviews</h1>
+                    <p>Coordinate every round — scheduling, feedback, and outcomes in one place.</p>
+                </div>
+                <button type="button" class="schedule-interview"><i class="bi bi-plus-lg"></i> Schedule Interview</button>
+            </header>
+            <div class="interviews-content">
+                <section class="interview-metrics" aria-label="Interview overview">
+                    <article class="interview-metric">
+                        <div class="interview-metric-heading"><span class="interview-metric-icon blue"><i class="bi bi-calendar2-check"></i></span><strong>Upcoming<br>Interviews</strong><span class="metric-badge green">2 today</span></div>
+                        <div class="interview-metric-value"><b id="upcomingMetric">7</b><div class="interview-bars" aria-label="Upcoming interview activity"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                        <p>Scheduled from the local list</p>
+                    </article>
+                    <article class="interview-metric">
+                        <div class="interview-metric-heading"><span class="interview-metric-icon purple"><i class="bi bi-check-circle"></i></span><strong>Completed</strong><span class="metric-badge blue">Local record</span></div>
+                        <div class="interview-metric-value"><b id="completedMetric">4</b></div>
+                        <p>Outcomes recorded in this workspace</p>
+                    </article>
+                    <article class="interview-metric">
+                        <div class="interview-metric-heading"><span class="interview-metric-icon green"><i class="bi bi-chat-left-text"></i></span><strong>Feedback<br>Pending</strong><span class="metric-badge amber">Needs rating</span></div>
+                        <div class="interview-metric-value"><b id="feedbackMetric">1</b></div>
+                        <p>Completed without a rating</p>
+                    </article>
+                    <article class="interview-metric">
+                        <div class="interview-metric-heading"><span class="interview-metric-icon orange"><i class="bi bi-star"></i></span><strong>Avg<br>Interview Rating</strong><span class="metric-badge blue">Out of 5</span></div>
+                        <div class="interview-metric-value"><b id="ratingMetric">4.3</b></div>
+                        <p>From recorded feedback</p>
+                    </article>
+                </section>
+
+                <section class="interview-board" aria-label="Interview schedule">
+                    <div class="interview-tabs" role="tablist" aria-label="Filter interviews by status">
+                        <button class="interview-tab is-active" type="button" role="tab" aria-selected="true" data-interview-status="all">All <span>12</span></button>
+                        <button class="interview-tab" type="button" role="tab" aria-selected="false" data-interview-status="upcoming">Upcoming <span>7</span></button>
+                        <button class="interview-tab" type="button" role="tab" aria-selected="false" data-interview-status="completed">Completed <span>4</span></button>
+                        <button class="interview-tab" type="button" role="tab" aria-selected="false" data-interview-status="cancelled">Cancelled <span>1</span></button>
+                    </div>
+                    <div class="interview-controls">
+                        <div class="view-toggle" role="group" aria-label="Schedule display">
+                            <button class="is-active" type="button" aria-pressed="true" data-view="list">List</button>
+                            <button type="button" aria-pressed="false" data-view="calendar">Calendar</button>
+                        </div>
+                        <label class="interview-search"><i class="bi bi-search"></i><input type="search" id="interviewSearch" placeholder="Search candidate, job, interviewer..." aria-label="Search interviews"></label>
+                        <label class="interview-select"><span class="visually-hidden">Filter by interviewer</span><select id="interviewerFilter"><option value="">All interviewers</option></select><i class="bi bi-chevron-down"></i></label>
+                        <label class="interview-select job-select"><span class="visually-hidden">Filter by job</span><select id="jobFilter"><option value="">All jobs</option></select><i class="bi bi-chevron-down"></i></label>
+                        <label class="interview-select date-select"><span class="visually-hidden">Filter by date</span><select id="dateFilter"><option value="">All dates</option><option value="week">Next 7 days</option><option value="october">October 2026</option></select><i class="bi bi-chevron-down"></i></label>
+                    </div>
+                    <div class="interview-list" id="interviewList" aria-live="polite"></div>
+                    <div class="interview-calendar" id="interviewCalendar" hidden></div>
+                    <p class="interview-empty" id="interviewEmpty" hidden>No interviews match those filters.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog class="interview-dialog" id="scheduleDialog">
+        <form id="scheduleForm">
+            <header><div><span class="dialog-icon"><i class="bi bi-calendar-plus"></i></span><h2 id="scheduleDialogTitle">Schedule interview</h2></div><button class="dialog-close" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <div class="dialog-fields">
+                <label>Candidate<input name="candidate" required maxlength="80" placeholder="Candidate name"></label>
+                <label>Job role<input name="role" required maxlength="100" placeholder="e.g. Senior Data Scientist"></label>
+                <label>Interviewer<input name="interviewer" required maxlength="80" placeholder="Interviewer name"></label>
+                <label>Interview round<input name="round" required maxlength="50" placeholder="e.g. Technical Interview"></label>
+                <label>Date<input name="date" type="date" required value="2026-10-22"></label>
+                <label>Time<input name="time" type="time" required value="10:30"></label>
+                <label>Duration<select name="duration"><option>30 min</option><option>45 min</option><option selected>60 min</option><option>90 min</option></select></label>
+                <label>Format<select name="mode"><option>Video</option><option>Onsite</option><option>Phone</option></select></label>
+            </div>
+            <footer><button class="dialog-cancel" type="button">Cancel</button><button class="dialog-submit" type="submit">Save interview</button></footer>
+        </form>
+    </dialog>
+
+    <dialog class="interview-dialog" id="feedbackDialog">
+        <form id="feedbackForm">
+            <header><div><span class="dialog-icon"><i class="bi bi-chat-square-text"></i></span><h2>Interview feedback</h2></div><button class="dialog-close" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <p class="feedback-candidate" id="feedbackCandidate"></p>
+            <label>Interview rating<select name="rating" required><option value="">Select a rating</option><option value="5">5 - Excellent</option><option value="4">4 - Strong</option><option value="3">3 - Meets expectations</option><option value="2">2 - Below expectations</option><option value="1">1 - Poor</option></select></label>
+            <label>Outcome<select name="outcome" required><option value="">Select an outcome</option><option value="Yes">Move forward</option><option value="No">Do not move forward</option><option value="Maybe">Needs discussion</option></select></label>
+            <label>Notes<textarea name="notes" rows="3" placeholder="Add interview notes"></textarea></label>
+            <footer><button class="dialog-cancel" type="button">Cancel</button><button class="dialog-submit" type="submit">Save feedback</button></footer>
+        </form>
+    </dialog>
+
+    <dialog class="interview-dialog candidate-dialog" id="candidateDialog">
+        <form method="dialog">
+            <header><div><span class="dialog-icon"><i class="bi bi-person"></i></span><h2 id="candidateDialogTitle">Candidate</h2></div><button class="dialog-close" type="submit" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <p id="candidateDialogDetails"></p>
+            <footer><button class="dialog-submit" type="submit">Done</button></footer>
+        </form>
+    </dialog>
+    <script src="../script/interviews.js"></script>
+</body>
+</html>

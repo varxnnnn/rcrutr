@@ -38,22 +38,6 @@ document.querySelector(".role-grid").addEventListener("click", function(event) {
 });
 
 const pages = {
-    interviews: {
-        title: "Interviews",
-        eyebrow: "SCHEDULE",
-        icon: "calendar-event",
-        action: "Schedule interview",
-        stats: [["Today", "6"], ["This week", "24"], ["Feedback due", "5"]],
-        body: `
-            <div class="section-card">
-                <div class="card-toolbar"><h2>Today's schedule</h2><button type="button" class="filter-button"><i class="bi bi-calendar3"></i> Calendar</button></div>
-                <div class="schedule-list">
-                    <article class="schedule-item"><time>9:30 AM</time><span class="timeline-dot blue"></span><div><strong>Alex Morgan</strong><small>Technical interview · Senior Data Scientist</small></div><button type="button">Join <i class="bi bi-arrow-up-right"></i></button></article>
-                    <article class="schedule-item"><time>11:00 AM</time><span class="timeline-dot violet"></span><div><strong>Sarah Kim</strong><small>Hiring manager call · ML Platform Engineer</small></div><button type="button">Join <i class="bi bi-arrow-up-right"></i></button></article>
-                    <article class="schedule-item"><time>2:30 PM</time><span class="timeline-dot coral"></span><div><strong>Jordan Reyes</strong><small>Final round · Infrastructure Lead</small></div><button type="button">Join <i class="bi bi-arrow-up-right"></i></button></article>
-                </div>
-            </div>`
-    },
     offers: {
         title: "Offers",
         eyebrow: "CLOSING",
@@ -122,7 +106,7 @@ function renderPage(pageName) {
 
 function routeFromUrl() {
     const pageName = new URLSearchParams(window.location.search).get("page") || "home";
-    if (pageName === "jobs" || pageName === "candidates" || pageName === "vendors" || pageName === "outreach") {
+    if (pageName === "jobs" || pageName === "candidates" || pageName === "vendors" || pageName === "outreach" || pageName === "interviews") {
         window.location.replace(pageName + ".html");
         return;
     }
