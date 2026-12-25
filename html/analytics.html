@@ -1,2 +1,155 @@
-<!doctype html>
-<html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=dashboard.html?page=analytics"><title>RCRUTR - AI Analytics</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RCRUTR - AI Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/dashboard.css" rel="stylesheet">
+    <link href="../css/analytics.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-shell analytics-layout" id="dashboardShell">
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <a class="brand" href="dashboard.html?page=home" aria-label="RCRUTR home">
+                    <span class="brand-mark"><i class="bi bi-compass"></i></span>
+                    <span class="brand-name">RCRUTR</span>
+                </a>
+                <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+                    <i class="bi bi-layout-sidebar"></i>
+                </button>
+            </header>
+
+            <nav class="primary-nav" aria-label="Primary">
+                <a class="nav-item" href="dashboard.html?page=home" title="Home"><i class="bi bi-house-door"></i><span>Home</span></a>
+                <a class="nav-item" href="jobs.html" title="Jobs"><i class="bi bi-briefcase"></i><span>Jobs</span></a>
+                <a class="nav-item" href="candidates.html" title="Candidates"><i class="bi bi-person"></i><span>Candidates</span></a>
+                <a class="nav-item" href="vendors.html" title="Vendors"><i class="bi bi-truck"></i><span>Vendors</span></a>
+                <a class="nav-item" href="outreach.html" title="Email Outreach"><i class="bi bi-envelope"></i><span>Email Outreach</span></a>
+                <a class="nav-item" href="interviews.html" title="Interviews"><i class="bi bi-calendar-event"></i><span>Interviews</span></a>
+                <a class="nav-item" href="offers.html" title="Offers"><i class="bi bi-gift"></i><span>Offers</span></a>
+                <a class="nav-item is-active" href="analytics.html" aria-current="page" title="AI Analytics"><i class="bi bi-bar-chart"></i><span>AI Analytics</span></a>
+            </nav>
+
+            <div class="sidebar-extras">
+                <section class="active-jobs">
+                    <div class="section-heading">
+                        <h2>ACTIVE JOBS <span class="count-badge">3</span></h2>
+                        <a class="text-button" href="jobs.html">View All</a>
+                    </div>
+                    <a class="active-job-card" href="jobs.html">
+                        <strong>Senior Data Scientist</strong>
+                        <span class="job-meta">Austin, TX · Full-time</span>
+                        <span class="applicant-count">182</span>
+                    </a>
+                </section>
+                <section class="ai-notes">
+                    <i class="bi bi-stars notes-sparkle" aria-hidden="true"></i>
+                    <h2>AI Notes</h2>
+                    <p>Record interviews with instant AI summaries and briefs.</p>
+                    <button type="button" class="upgrade-button">Upgrade to PRO <span>→</span></button>
+                </section>
+            </div>
+
+            <footer class="account-footer">
+                <div class="user-avatar" aria-hidden="true">RD</div>
+                <div class="user-details"><strong>Renee Dalton</strong><span>Talent lead</span></div>
+                <button class="account-menu" type="button" aria-label="Account menu"><i class="bi bi-three-dots-vertical"></i></button>
+            </footer>
+        </aside>
+
+        <main class="main-content analytics-main">
+            <header class="analytics-header">
+                <div>
+                    <h1>AI Analytics</h1>
+                    <p>Pipeline health, funnel math, and insight cards — everything is computed from this workspace's local demo data. No external analytics service is connected.</p>
+                </div>
+                <label class="range-select"><span class="visually-hidden">Analytics date range</span><select id="dateRange"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option></select><i class="bi bi-chevron-down"></i></label>
+            </header>
+
+            <div class="analytics-content">
+                <section class="analytics-metrics" aria-label="Analytics overview">
+                    <article class="analytics-metric">
+                        <div class="analytics-metric-heading"><span class="analytics-metric-icon blue"><i class="bi bi-people"></i></span><strong>Applications</strong><span class="analytics-badge simulated">Simulated</span></div>
+                        <div class="analytics-metric-value"><b id="applicationCount">907</b><div class="application-bars" aria-label="Application volume indicator"><i></i><i></i><i></i><i></i></div></div>
+                        <p id="applicationCaption">138 interviews · 6 hires (same series)</p>
+                    </article>
+                    <article class="analytics-metric">
+                        <div class="analytics-metric-heading"><span class="analytics-metric-icon purple"><i class="bi bi-lightning-charge"></i></span><strong>Active<br>Jobs</strong><span class="analytics-badge calculated">Calculated</span></div>
+                        <div class="analytics-metric-value"><b>3</b></div>
+                        <p>Live requisitions in Jobs</p>
+                    </article>
+                    <article class="analytics-metric">
+                        <div class="analytics-metric-heading"><span class="analytics-metric-icon green"><i class="bi bi-graph-up-arrow"></i></span><strong>Candidates<br>In Pipeline</strong><span class="analytics-badge calculated">Calculated</span></div>
+                        <div class="analytics-metric-value"><b>7</b></div>
+                        <p>Local candidate directory</p>
+                    </article>
+                    <article class="analytics-metric">
+                        <div class="analytics-metric-heading"><span class="analytics-metric-icon orange"><i class="bi bi-check-circle"></i></span><strong>Offer<br>Acceptance</strong><span class="analytics-badge calculated">Calculated</span></div>
+                        <div class="analytics-metric-value"><b>50%</b></div>
+                        <p>Accepted vs decided Offers records</p>
+                    </article>
+                </section>
+
+                <div class="analytics-grid">
+                    <section class="analytics-panel funnel-panel" aria-labelledby="funnelTitle">
+                        <header class="panel-heading">
+                            <h2 id="funnelTitle">Hiring Funnel</h2>
+                            <span class="data-badge">Calculated</span>
+                        </header>
+                        <div class="funnel-stages" id="funnelStages"></div>
+                        <p class="bottleneck-note" id="bottleneckNote"></p>
+                    </section>
+
+                    <section class="analytics-panel trend-panel" aria-labelledby="trendTitle">
+                        <header class="panel-heading trend-heading">
+                            <h2 id="trendTitle">Activity Trend</h2>
+                            <div class="trend-controls">
+                                <label class="trend-select"><span class="visually-hidden">Trend data</span><select id="trendMetric"><option value="applications">Applications</option><option value="interviews">Interviews</option></select><i class="bi bi-chevron-down"></i></label>
+                                <span class="data-badge simulated-badge">Simulated</span>
+                            </div>
+                        </header>
+                        <div class="trend-chart" id="trendChart" role="img" aria-label="Weekly application activity trend"></div>
+                        <div class="trend-summary">
+                            <div><span>Avg time-to-hire</span><strong>32d</strong></div>
+                            <div><span>Interview pass rate</span><strong>43%</strong></div>
+                        </div>
+                    </section>
+
+                    <section class="analytics-panel sources-panel" aria-labelledby="sourcesTitle">
+                        <header class="panel-heading"><h2 id="sourcesTitle">Source Mix</h2><span class="data-badge">Calculated</span></header>
+                        <div class="source-list" id="sourceList"></div>
+                    </section>
+
+                    <section class="analytics-panel vendor-panel" aria-labelledby="vendorTitle">
+                        <header class="panel-heading"><h2 id="vendorTitle">Vendor Effectiveness</h2><span class="data-badge">Calculated</span></header>
+                        <div class="vendor-table-wrap">
+                            <table class="vendor-table">
+                                <thead><tr><th scope="col">Vendor</th><th scope="col">Specialty</th><th scope="col">Submissions</th><th scope="col">Placements</th><th scope="col">Placement Rate</th><th scope="col">Score</th></tr></thead>
+                                <tbody id="vendorTableBody"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="analytics-panel insights-panel" aria-labelledby="insightsTitle">
+                        <header class="panel-heading">
+                            <h2 id="insightsTitle">AI Insights</h2>
+                            <span class="insights-badge">Simulated · template logic, no external AI service</span>
+                        </header>
+                        <div class="insight-cards" id="insightCards"></div>
+                        <footer class="report-footer">
+                            <button type="button" class="weekly-report" id="weeklyReport">Open Weekly Report</button>
+                            <span>Download a local CSV summary for the selected range and trend.</span>
+                        </footer>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../script/analytics.js"></script>
+</body>
+</html>

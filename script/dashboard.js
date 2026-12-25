@@ -38,18 +38,6 @@ document.querySelector(".role-grid").addEventListener("click", function(event) {
 });
 
 const pages = {
-    analytics: {
-        title: "AI Analytics",
-        eyebrow: "INTELLIGENCE",
-        icon: "bar-chart",
-        action: "Generate report",
-        stats: [["Time saved", "86 hrs"], ["Pipeline health", "92%"], ["Forecast accuracy", "89%"]],
-        body: `
-            <div class="analytics-grid">
-                <article class="section-card chart-card"><div class="card-toolbar"><h2>Hiring velocity</h2><span class="trend-up"><i class="bi bi-arrow-up"></i> 18%</span></div><div class="bar-chart" aria-label="Monthly hiring velocity"><span style="height:38%"></span><span style="height:52%"></span><span style="height:46%"></span><span style="height:68%"></span><span style="height:61%"></span><span style="height:82%"></span><span style="height:92%"></span></div><div class="chart-labels"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span></div></article>
-                <article class="section-card insight-card"><div class="card-toolbar"><h2>AI insights</h2><i class="bi bi-stars"></i></div><p>Data Scientist pipeline is moving <strong>18% faster</strong> than last month.</p><p>Three high-match candidates need outreach today.</p></article>
-            </div>`
-    }
 };
 
 const homeContent = document.querySelector(".home-content");
@@ -89,7 +77,7 @@ function renderPage(pageName) {
 
 function routeFromUrl() {
     const pageName = new URLSearchParams(window.location.search).get("page") || "home";
-    if (pageName === "jobs" || pageName === "candidates" || pageName === "vendors" || pageName === "outreach" || pageName === "interviews" || pageName === "offers") {
+    if (pageName === "jobs" || pageName === "candidates" || pageName === "vendors" || pageName === "outreach" || pageName === "interviews" || pageName === "offers" || pageName === "analytics") {
         window.location.replace(pageName + ".html");
         return;
     }
