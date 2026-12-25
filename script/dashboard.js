@@ -38,23 +38,6 @@ document.querySelector(".role-grid").addEventListener("click", function(event) {
 });
 
 const pages = {
-    offers: {
-        title: "Offers",
-        eyebrow: "CLOSING",
-        icon: "gift",
-        action: "Create offer",
-        stats: [["Pending", "8"], ["Accepted", "21"], ["Declined", "3"]],
-        body: `
-            <div class="section-card">
-                <div class="card-toolbar"><h2>Offer pipeline</h2><button type="button" class="filter-button"><i class="bi bi-sliders"></i> Filter</button></div>
-                <div class="data-table">
-                    <div class="table-row table-head"><span>Candidate</span><span>Role</span><span>Salary</span><span>Status</span></div>
-                    <div class="table-row"><strong>Emma Wilson</strong><span>Data Platform Lead</span><span>$205k</span><span class="status-pill review">Reviewing</span></div>
-                    <div class="table-row"><strong>Michael Chen</strong><span>Staff Engineer</span><span>$218k</span><span class="status-pill active">Accepted</span></div>
-                    <div class="table-row"><strong>Nina Patel</strong><span>ML Manager</span><span>$195k</span><span class="status-pill pending">Pending</span></div>
-                </div>
-            </div>`
-    },
     analytics: {
         title: "AI Analytics",
         eyebrow: "INTELLIGENCE",
@@ -106,7 +89,7 @@ function renderPage(pageName) {
 
 function routeFromUrl() {
     const pageName = new URLSearchParams(window.location.search).get("page") || "home";
-    if (pageName === "jobs" || pageName === "candidates" || pageName === "vendors" || pageName === "outreach" || pageName === "interviews") {
+    if (pageName === "jobs" || pageName === "candidates" || pageName === "vendors" || pageName === "outreach" || pageName === "interviews" || pageName === "offers") {
         window.location.replace(pageName + ".html");
         return;
     }

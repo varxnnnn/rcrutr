@@ -1,2 +1,147 @@
-<!doctype html>
-<html><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=dashboard.html?page=offers"><title>RCRUTR - Offers</title></head><body></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RCRUTR - Offers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/dashboard.css" rel="stylesheet">
+    <link href="../css/offers.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-shell offers-layout" id="dashboardShell">
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <a class="brand" href="dashboard.html?page=home" aria-label="RCRUTR home">
+                    <span class="brand-mark"><i class="bi bi-compass"></i></span>
+                    <span class="brand-name">RCRUTR</span>
+                </a>
+                <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+                    <i class="bi bi-layout-sidebar"></i>
+                </button>
+            </header>
+
+            <nav class="primary-nav" aria-label="Primary">
+                <a class="nav-item" href="dashboard.html?page=home" title="Home"><i class="bi bi-house-door"></i><span>Home</span></a>
+                <a class="nav-item" href="jobs.html" title="Jobs"><i class="bi bi-briefcase"></i><span>Jobs</span></a>
+                <a class="nav-item" href="candidates.html" title="Candidates"><i class="bi bi-person"></i><span>Candidates</span></a>
+                <a class="nav-item" href="vendors.html" title="Vendors"><i class="bi bi-truck"></i><span>Vendors</span></a>
+                <a class="nav-item" href="outreach.html" title="Email Outreach"><i class="bi bi-envelope"></i><span>Email Outreach</span></a>
+                <a class="nav-item" href="interviews.html" title="Interviews"><i class="bi bi-calendar-event"></i><span>Interviews</span></a>
+                <a class="nav-item is-active" href="offers.html" aria-current="page" title="Offers"><i class="bi bi-gift"></i><span>Offers</span></a>
+                <a class="nav-item" href="analytics.html" title="AI Analytics"><i class="bi bi-bar-chart"></i><span>AI Analytics</span></a>
+            </nav>
+
+            <div class="sidebar-extras">
+                <section class="active-jobs">
+                    <div class="section-heading">
+                        <h2>ACTIVE JOBS <span class="count-badge">3</span></h2>
+                        <a class="text-button" href="jobs.html">View All</a>
+                    </div>
+                    <a class="active-job-card" href="jobs.html">
+                        <strong>Senior Data Scientist</strong>
+                        <span class="job-meta">Austin, TX · Full-time</span>
+                        <span class="applicant-count">182</span>
+                    </a>
+                </section>
+                <section class="ai-notes">
+                    <i class="bi bi-stars notes-sparkle" aria-hidden="true"></i>
+                    <h2>AI Notes</h2>
+                    <p>Record interviews with instant AI summaries and briefs.</p>
+                    <button type="button" class="upgrade-button">Upgrade to PRO <span>→</span></button>
+                </section>
+            </div>
+
+            <footer class="account-footer">
+                <div class="user-avatar" aria-hidden="true">RD</div>
+                <div class="user-details"><strong>Renee Dalton</strong><span>Talent lead</span></div>
+                <button class="account-menu" type="button" aria-label="Account menu"><i class="bi bi-three-dots-vertical"></i></button>
+            </footer>
+        </aside>
+
+        <main class="main-content offers-main">
+            <header class="offers-header">
+                <div>
+                    <h1>Offers</h1>
+                    <p>Draft, approve, and track every offer — all records stay local in this demo.</p>
+                </div>
+                <button type="button" class="create-offer"><i class="bi bi-file-earmark-plus"></i> Create Offer</button>
+            </header>
+            <div class="offers-content">
+                <section class="offer-metrics" aria-label="Offer overview">
+                    <article class="offer-metric">
+                        <div class="offer-metric-heading"><span class="offer-metric-icon blue"><i class="bi bi-clipboard2-check"></i></span><strong>In<br>Drafts</strong><span class="metric-badge blue">Editable</span></div>
+                        <div class="offer-metric-value"><b id="draftMetric">1</b></div>
+                        <p>Being written right now</p>
+                    </article>
+                    <article class="offer-metric">
+                        <div class="offer-metric-heading"><span class="offer-metric-icon purple"><i class="bi bi-clock"></i></span><strong>In<br>Approval</strong><span class="metric-badge amber">Waiting</span></div>
+                        <div class="offer-metric-value"><b id="approvalMetric">1</b></div>
+                        <p>Waiting on approvers</p>
+                    </article>
+                    <article class="offer-metric">
+                        <div class="offer-metric-heading"><span class="offer-metric-icon green"><i class="bi bi-send"></i></span><strong>Awaiting<br>Response</strong><span class="metric-badge blue">Marked sent</span></div>
+                        <div class="offer-metric-value"><b id="awaitingMetric">1</b></div>
+                        <p>No email delivery is connected</p>
+                    </article>
+                    <article class="offer-metric">
+                        <div class="offer-metric-heading"><span class="offer-metric-icon orange"><i class="bi bi-check-circle"></i></span><strong>Accepted</strong><span class="metric-badge green"><i class="bi bi-check-lg"></i> LOCAL</span></div>
+                        <div class="offer-metric-value"><b id="acceptedMetric">1</b></div>
+                        <p>Acceptance tracked without e-sign</p>
+                    </article>
+                </section>
+
+                <section class="offer-board" aria-label="Offer pipeline">
+                    <div class="offer-toolbar">
+                        <div class="offer-tabs" role="tablist" aria-label="Filter offers by status">
+                            <button class="offer-tab is-active" type="button" role="tab" aria-selected="true" data-offer-status="all">All <span>5</span></button>
+                            <button class="offer-tab" type="button" role="tab" aria-selected="false" data-offer-status="draft">Draft <span>1</span></button>
+                            <button class="offer-tab" type="button" role="tab" aria-selected="false" data-offer-status="approval">In Approval <span>1</span></button>
+                            <button class="offer-tab" type="button" role="tab" aria-selected="false" data-offer-status="awaiting">Awaiting Response <span>1</span></button>
+                            <button class="offer-tab" type="button" role="tab" aria-selected="false" data-offer-status="accepted">Accepted <span>1</span></button>
+                            <button class="offer-tab" type="button" role="tab" aria-selected="false" data-offer-status="declined">Declined <span>1</span></button>
+                        </div>
+                        <div class="offer-controls">
+                            <label class="offer-search"><i class="bi bi-search"></i><input type="search" id="offerSearch" placeholder="Search by candidate or job..." aria-label="Search offers"></label>
+                        </div>
+                    </div>
+                    <div class="offer-list" id="offerList" aria-live="polite"></div>
+                    <p class="offer-empty" id="offerEmpty" hidden>No offers match those filters.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <dialog class="offer-dialog" id="offerDialog">
+        <form id="offerForm">
+            <header><div><span class="dialog-icon"><i class="bi bi-file-earmark-plus"></i></span><h2 id="offerDialogTitle">Create offer</h2></div><button class="dialog-close" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <div class="offer-form-grid">
+                <label>Candidate name<input name="candidate" required maxlength="80" placeholder="Candidate full name"></label>
+                <label>Job title<input name="role" required maxlength="100" placeholder="e.g. Senior Product Designer"></label>
+                <label>Department<input name="department" required maxlength="80" placeholder="e.g. Product"></label>
+                <label>Employment type<select name="type"><option>Full-time</option><option>Contract</option><option>Part-time</option></select></label>
+                <label>Annual salary (optional for hourly offers)<input name="salary" type="number" min="0" step="1000" placeholder="150000"></label>
+                <label>Hourly rate (optional)<input name="hourlyRate" type="number" min="0" step="1" placeholder="135"></label>
+                <label>Annual bonus<input name="bonus" type="number" min="0" step="500" placeholder="10000"></label>
+                <label>RSUs vesting over 4 years<input name="rsu" type="number" min="0" step="0.01" placeholder="0.04"></label>
+                <label>Approver<input name="approver" required maxlength="80" placeholder="Approver name"></label>
+                <label>Drafted date<input name="draftedDate" type="date" required value="2026-12-25"></label>
+            </div>
+            <label>Notes<textarea name="notes" rows="3" placeholder="Optional offer notes"></textarea></label>
+            <footer><button class="dialog-cancel" type="button">Cancel</button><button class="dialog-submit" type="submit">Save as draft</button></footer>
+        </form>
+    </dialog>
+
+    <dialog class="offer-dialog offer-details-dialog" id="offerDetailsDialog">
+        <form method="dialog">
+            <header><div><span class="dialog-icon"><i class="bi bi-person-vcard"></i></span><h2 id="detailsTitle">Offer details</h2></div><button class="dialog-close" type="submit" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <div class="offer-details-body" id="offerDetailsBody"></div>
+            <footer><button class="dialog-submit" type="submit">Done</button></footer>
+        </form>
+    </dialog>
+    <script src="../script/offers.js"></script>
+</body>
+</html>
