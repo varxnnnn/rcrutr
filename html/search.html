@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RCRUTR - Candidate Search</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../css/dashboard.css" rel="stylesheet">
+    <link href="../css/search.css?v=7" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-shell search-layout sidebar-collapsed" id="dashboardShell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <header class="sidebar-header">
+                <a class="brand" href="dashboard.html?page=home" aria-label="RCRUTR home">
+                    <span class="brand-mark"><i class="bi bi-compass"></i></span>
+                    <span class="brand-name">RCRUTR</span>
+                </a>
+                <button class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+                    <i class="bi bi-layout-sidebar"></i>
+                </button>
+            </header>
+            <nav class="primary-nav" aria-label="Primary">
+                <a class="nav-item is-active" href="dashboard.html?page=home" aria-current="page" title="Home"><i class="bi bi-house-door"></i><span>Home</span></a>
+                <a class="nav-item" href="jobs.html" title="Jobs"><i class="bi bi-briefcase"></i><span>Jobs</span></a>
+                <a class="nav-item" href="candidates.html" title="Candidates"><i class="bi bi-person"></i><span>Candidates</span></a>
+                <a class="nav-item" href="vendors.html" title="Vendors"><i class="bi bi-truck"></i><span>Vendors</span></a>
+                <a class="nav-item" href="outreach.html" title="Email Outreach"><i class="bi bi-envelope"></i><span>Email Outreach</span></a>
+                <a class="nav-item" href="interviews.html" title="Interviews"><i class="bi bi-calendar-event"></i><span>Interviews</span></a>
+                <a class="nav-item" href="offers.html" title="Offers"><i class="bi bi-gift"></i><span>Offers</span></a>
+                <a class="nav-item" href="analytics.html" title="AI Analytics"><i class="bi bi-bar-chart"></i><span>AI Analytics</span></a>
+            </nav>
+            <div class="sidebar-extras" aria-hidden="true"></div>
+            <footer class="account-footer">
+                <div class="user-avatar" aria-hidden="true">RD</div>
+                <div class="user-details"><strong>Renee Dalton</strong><span>Talent lead</span></div>
+                <button class="account-menu" type="button" aria-label="Account menu"><i class="bi bi-three-dots-vertical"></i></button>
+            </footer>
+        </aside>
+
+        <section class="search-workspace">
+            <aside class="search-context" aria-label="Search summary">
+                <div class="context-query">
+                    <p id="queryText"></p>
+                    <span class="query-avatar" aria-label="Renee Dalton">RD</span>
+                </div>
+                <div class="search-progress" id="searchProgress" aria-live="polite">
+                    <span class="assistant-orb" aria-hidden="true"></span>
+                    <section class="scan-card">
+                        <h2>Scanning talent networks</h2>
+                        <p id="progressText">3 of 6 sources complete</p>
+                        <div class="scan-progress-track"><span id="scanProgressBar"></span></div>
+                        <div class="progress-sources" id="progressSources"></div>
+                    </section>
+                    <p class="scan-count" id="scanCount">137 candidates found so far</p>
+                </div>
+                <section class="match-summary" id="matchSummary" hidden>
+                    <h2><strong id="matchSummaryCount">182</strong> candidates matched your criteria.</h2>
+                    <p class="summary-intro">I ranked them based on your search criteria, and preferences.</p>
+                    <section class="ranking-factors" aria-label="AI ranking factors">
+                        <h3><i class="bi bi-stars"></i> AI Ranking Factors</h3>
+                        <div class="factor-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                        <div class="factor-row"><span><i></i>Python skill level</span><strong>40%</strong></div>
+                        <div class="factor-row"><span><i></i>Texas presence</span><strong>30%</strong></div>
+                        <div class="factor-row"><span><i></i>Experience (2–5 years)</span><strong>20%</strong></div>
+                        <div class="factor-row"><span><i></i>Role alignment</span><strong>10%</strong></div>
+                    </section>
+                    <section class="key-insights">
+                        <h3><i class="bi bi-lightbulb"></i> Key Insights</h3>
+                        <ul id="keyInsights"></ul>
+                    </section>
+                    <p class="local-demo-note">Local demo results; only sample candidate profiles are shown.</p>
+                </section>
+                <form class="context-composer" id="refineSearchForm">
+                    <label class="visually-hidden" for="refineQuery">Refine candidate search</label>
+                    <textarea id="refineQuery" rows="3" placeholder="Refine your search..."></textarea>
+                    <div class="composer-source-heading"><span>6 connected sources</span><button type="button" class="add-source-button">Add New</button></div>
+                    <div class="context-composer-footer">
+                        <div class="composer-source-icons" aria-hidden="true"><span class="source-brand linkedin">in</span><span class="source-brand gmail">M</span><span class="source-brand facebook">f</span><span class="source-brand drive">▲</span><span class="source-brand notion">N</span><span class="source-brand pinpoint">P</span></div>
+                        <div class="composer-actions"><button type="button" class="icon-button" aria-label="Use microphone"><i class="bi bi-mic"></i></button><button type="submit" class="refine-button" aria-label="Run refined search"><i class="bi bi-arrow-right"></i></button></div>
+                    </div>
+                </form>
+            </aside>
+
+            <main class="search-results-main">
+                <header class="results-header">
+                    <div class="results-title">
+                        <h1 id="resultsTitle">Matched Candidates</h1>
+                        <p id="resultsQuery">137 candidates found so far · new candidates are added as each source finishes.</p>
+                    </div>
+                </header>
+                <div class="results-toolbar">
+                    <div class="results-tabs" role="tablist" aria-label="Search result views">
+                        <button class="results-tab is-active" type="button" role="tab" aria-selected="true" data-results-view="matched"><i class="bi bi-people"></i> Matched Candidates <span id="candidateCount">182</span></button>
+                        <button class="results-tab" type="button" role="tab" aria-selected="false" data-results-view="insights"><i class="bi bi-bar-chart"></i> Market Insights</button>
+                    </div>
+                </div>
+                <section class="matched-results" id="matchedResults" aria-label="Matched candidates">
+                    <div class="candidate-results" id="candidateResults" aria-live="polite"></div>
+                    <p class="no-candidate-results" id="noCandidateResults" hidden>No candidates match those search filters.</p>
+                </section>
+                <section class="market-insights" id="marketInsights" aria-label="Market insights" hidden>
+                    <div class="insights-overview">
+                        <article class="insight-metric matched-metric">
+                            <div class="metric-heading"><span>Matched Candidates</span><b>↗ 12%</b></div>
+                            <strong id="insightMatchedCount">182</strong>
+                            <div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <small>124 high · 58 partial</small>
+                        </article>
+                        <article class="insight-metric">
+                            <div class="metric-heading"><span>Experience Match</span><b>Optimal</b></div>
+                            <strong id="experienceMatch">80%</strong>
+                            <div class="metric-progress"><span></span></div>
+                            <small>Core: 2–5 year band</small>
+                        </article>
+                        <article class="insight-metric compensation-metric">
+                            <div class="metric-heading"><span>Median Compensation</span><b>In Band</b></div>
+                            <strong>$132k</strong>
+                            <svg viewBox="0 0 220 54" role="img" aria-label="Illustrative compensation trend"><polyline points="4,42 40,25 75,44 111,15 145,35 177,8 207,22 216,9" fill="none" stroke="#2589f5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline><circle cx="216" cy="9" r="4" fill="#2589f5"></circle></svg>
+                            <small>Benchmark: $132,000</small>
+                        </article>
+                        <article class="insight-metric authorization-metric">
+                            <div class="metric-heading"><span>Work Authorization</span><b>Cleared</b></div>
+                            <strong>68%</strong>
+                            <div class="authorization-bar"><i></i><i></i><i></i></div>
+                            <small class="authorization-legend"><span>● Green Card</span><span>● STEM</span><span>● H1B</span></small>
+                            <small>68% Citizen · 18% STEM</small>
+                        </article>
+                    </div>
+                    <article class="ai-insight-banner">
+                        <span class="ai-insight-icon"><i class="bi bi-stars"></i></span>
+                        <div><span>AI INSIGHT</span><strong>Austin &amp; Dallas have the strongest Python talent density.</strong><p>18 candidates are immediately outreach-ready.</p></div>
+                        <button type="button" id="viewLocationCandidates">View 18 Candidates <i class="bi bi-arrow-right"></i></button>
+                    </article>
+                    <article class="market-panel geo-panel">
+                        <header><div><h2><i class="bi bi-bullseye"></i> Geographic Talent Density Radar</h2><p>Clustered talent volume across Texas metropolitan hubs</p></div><span class="geo-badge"><i class="bi bi-geo-alt"></i> 66% Austin / Dallas</span></header>
+                        <div class="geo-chart">
+                            <div class="geo-legend">
+                                <div><span class="city-swatch austin-swatch"></span><span>Austin, TX</span><strong>42% <small>(76)</small></strong><i style="--city-share:42%"></i></div>
+                                <div><span class="city-swatch dallas-swatch"></span><span>Dallas, TX</span><strong>24% <small>(44)</small></strong><i style="--city-share:24%"></i></div>
+                                <div><span class="city-swatch houston-swatch"></span><span>Houston, TX</span><strong>16% <small>(29)</small></strong><i style="--city-share:16%"></i></div>
+                                <div><span class="city-swatch sanantonio-swatch"></span><span>San Antonio, TX</span><strong>11% <small>(20)</small></strong><i style="--city-share:11%"></i></div>
+                            </div>
+                            <div class="texas-map" aria-label="Map showing candidate clusters in Austin, Dallas, and Houston">
+                                <svg viewBox="0 0 390 300" role="img" aria-hidden="true">
+                                    <path class="texas-outline" d="M78 20h104v53h57v27h47l14 31 4 39-15 18-4 37-29 27-13 37-39-14-28 14-27-22-39-2-15-31-29-11-10-36-21-10-9-33-16-15 7-30-9-29 8-34-11-22z"></path>
+                                    <path class="map-road" d="M119 70v147m0-114h112M80 157h196m-158 55 97-86m-39 135 70-60"></path>
+                                    <circle class="map-node austin-node" cx="137" cy="207" r="9"></circle><circle class="map-node dallas-node" cx="233" cy="99" r="9"></circle><circle class="map-node houston-node" cx="253" cy="193" r="8"></circle><circle class="map-node sanantonio-node" cx="110" cy="234" r="7"></circle>
+                                    <g class="map-label dallas-label"><rect x="250" y="70" width="95" height="49" rx="12"></rect><text x="263" y="91">Dallas</text><text x="263" y="108">24% (44)</text></g>
+                                    <g class="map-label houston-label"><rect x="267" y="174" width="101" height="49" rx="12"></rect><text x="280" y="195">Houston</text><text x="280" y="212">16% (29)</text></g>
+                                    <g class="map-label austin-label"><rect x="86" y="242" width="94" height="49" rx="12"></rect><text x="99" y="263">Austin</text><text x="99" y="280">42% (76)</text></g>
+                                </svg>
+                            </div>
+                        </div>
+                        <p class="market-disclaimer">Illustrative local demo analytics based on the search example.</p>
+                    </article>
+                </section>
+            </main>
+        </section>
+    </div>
+
+    <dialog class="candidate-profile-dialog" id="candidateProfileDialog">
+        <form method="dialog">
+            <header><div><span class="dialog-icon"><i class="bi bi-person-vcard"></i></span><h2 id="profileDialogTitle">Candidate Profile</h2></div><button type="submit" class="dialog-close" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <div id="candidateProfileDetails"></div>
+            <footer><button class="profile-close" type="submit">Done</button></footer>
+        </form>
+    </dialog>
+    <dialog class="candidate-profile-dialog" id="outreachDialog">
+        <form id="outreachComposeForm">
+            <header><div><span class="dialog-icon"><i class="bi bi-envelope"></i></span><h2>Draft candidate outreach</h2></div><button type="button" class="dialog-close" data-close-dialog="outreachDialog" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <p id="outreachCandidateLabel"></p>
+            <label>Subject<input name="subject" required maxlength="120"></label>
+            <label>Message<textarea name="message" rows="5" required></textarea></label>
+            <footer><button type="button" class="profile-close" data-close-dialog="outreachDialog">Cancel</button><button type="submit" class="profile-submit">Save local draft</button></footer>
+        </form>
+    </dialog>
+    <script src="../script/search.js"></script>
+</body>
+</html>

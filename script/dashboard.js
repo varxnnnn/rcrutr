@@ -18,6 +18,8 @@ sidebarToggle.addEventListener("click", function() {
 compactLayout.addEventListener("change", updateSidebar);
 updateSidebar();
 
+let selectedSearchMode = "describe";
+
 document.querySelector(".search-tabs").addEventListener("click", function(event) {
     const selected = event.target.closest(".search-tab");
     if (!selected) return;
@@ -27,6 +29,7 @@ document.querySelector(".search-tabs").addEventListener("click", function(event)
         tab.classList.toggle("is-active", active);
         tab.setAttribute("aria-pressed", String(active));
     });
+    selectedSearchMode = selected.dataset.mode;
 });
 
 document.querySelector(".role-grid").addEventListener("click", function(event) {
@@ -35,6 +38,17 @@ document.querySelector(".role-grid").addEventListener("click", function(event) {
     const query = document.getElementById("candidateQuery");
     query.value = role.dataset.prompt;
     query.focus();
+});
+
+document.getElementById("candidateSearchForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    const query = document.getElementById("candidateQuery").value.trim();
+    if (!query) {
+        document.getElementById("candidateQuery").focus();
+        return;
+    }
+    const searchParams = new URLSearchParams({ q: query, mode: selectedSearchMode });
+    window.location.href = "search.html?" + searchParams.toString();
 });
 
 const pages = {

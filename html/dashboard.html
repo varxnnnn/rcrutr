@@ -74,14 +74,14 @@
                 <h1>Let's find the right people.</h1>
                 <p class="hero-description">Describe your ideal candidate naturally, and we'll find the right people.</p>
 
-                <div class="search-composer">
+                <form class="search-composer" id="candidateSearchForm">
                     <div class="search-tabs" role="group" aria-label="Candidate search mode">
-                        <button class="search-tab is-active" type="button" aria-pressed="true"><i class="bi bi-stars"></i>Describe in words</button>
-                        <button class="search-tab" type="button" aria-pressed="false"><i class="bi bi-sliders"></i>Use filters</button>
-                        <button class="search-tab" type="button" aria-pressed="false"><i class="bi bi-file-earmark-text"></i>Job description</button>
+                        <button class="search-tab is-active" type="button" aria-pressed="true" data-mode="describe"><i class="bi bi-stars"></i>Describe in words</button>
+                        <button class="search-tab" type="button" aria-pressed="false" data-mode="filters"><i class="bi bi-sliders"></i>Use filters</button>
+                        <button class="search-tab" type="button" aria-pressed="false" data-mode="job-description"><i class="bi bi-file-earmark-text"></i>Job description</button>
                     </div>
                     <label class="visually-hidden" for="candidateQuery">Describe your ideal candidate</label>
-                    <textarea id="candidateQuery" placeholder="e.g." rows="4"></textarea>
+                    <textarea id="candidateQuery" placeholder="e.g. Data Scientist in Texas with 2–5 years of experience and strong Python skills" rows="4" required></textarea>
 
                     <div class="composer-footer">
                         <div class="connected-sources">
@@ -97,10 +97,10 @@
                         </div>
                         <div class="composer-actions">
                             <button type="button" class="icon-button" aria-label="Use microphone"><i class="bi bi-mic"></i></button>
-                            <button type="button" class="find-button">Find Candidates <i class="bi bi-arrow-right"></i></button>
+                            <button type="submit" class="find-button">Find Candidates <i class="bi bi-arrow-right"></i></button>
                         </div>
                     </div>
-                </div>
+                </form>
 
                 <section class="calibrated-roles">
                     <h2>Or select a calibrated role</h2>
