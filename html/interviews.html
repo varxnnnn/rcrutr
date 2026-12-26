@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="../css/dashboard.css" rel="stylesheet">
-    <link href="../css/interviews.css" rel="stylesheet">
+    <link href="../css/interviews.css?v=6" rel="stylesheet">
 </head>
 <body>
     <div class="dashboard-shell interviews-layout" id="dashboardShell">
@@ -121,29 +121,42 @@
 
     <dialog class="interview-dialog" id="scheduleDialog">
         <form id="scheduleForm">
-            <header><div><span class="dialog-icon"><i class="bi bi-calendar-plus"></i></span><h2 id="scheduleDialogTitle">Schedule interview</h2></div><button class="dialog-close" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <header><div class="dialog-title-group"><span class="dialog-icon"><i class="bi bi-calendar-plus"></i></span><div><h2 id="scheduleDialogTitle">Schedule interview</h2><p class="dialog-subtitle" id="scheduleDialogSubtitle"></p></div></div><button class="dialog-close" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
             <div class="dialog-fields">
                 <label>Candidate<input name="candidate" required maxlength="80" placeholder="Candidate name"></label>
                 <label>Job role<input name="role" required maxlength="100" placeholder="e.g. Senior Data Scientist"></label>
                 <label>Interviewer<input name="interviewer" required maxlength="80" placeholder="Interviewer name"></label>
                 <label>Interview round<input name="round" required maxlength="50" placeholder="e.g. Technical Interview"></label>
-                <label>Date<input name="date" type="date" required value="2026-10-22"></label>
-                <label>Time<input name="time" type="time" required value="10:30"></label>
+                <label class="schedule-date-field">New date<input name="date" type="date" required value="2026-10-22"></label>
+                <label class="schedule-time-field">New time slot<input name="time" type="time" required value="10:30"></label>
                 <label>Duration<select name="duration"><option>30 min</option><option>45 min</option><option selected>60 min</option><option>90 min</option></select></label>
                 <label>Format<select name="mode"><option>Video</option><option>Onsite</option><option>Phone</option></select></label>
             </div>
-            <footer><button class="dialog-cancel" type="button">Cancel</button><button class="dialog-submit" type="submit">Save interview</button></footer>
+            <footer><button class="dialog-cancel" type="button">Cancel</button><button class="dialog-submit" type="submit" id="scheduleSubmit">Save interview</button></footer>
         </form>
     </dialog>
 
-    <dialog class="interview-dialog" id="feedbackDialog">
+    <dialog class="interview-dialog feedback-dialog" id="feedbackDialog">
         <form id="feedbackForm">
-            <header><div><span class="dialog-icon"><i class="bi bi-chat-square-text"></i></span><h2>Interview feedback</h2></div><button class="dialog-close" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
-            <p class="feedback-candidate" id="feedbackCandidate"></p>
-            <label>Interview rating<select name="rating" required><option value="">Select a rating</option><option value="5">5 - Excellent</option><option value="4">4 - Strong</option><option value="3">3 - Meets expectations</option><option value="2">2 - Below expectations</option><option value="1">1 - Poor</option></select></label>
-            <label>Outcome<select name="outcome" required><option value="">Select an outcome</option><option value="Yes">Move forward</option><option value="No">Do not move forward</option><option value="Maybe">Needs discussion</option></select></label>
-            <label>Notes<textarea name="notes" rows="3" placeholder="Add interview notes"></textarea></label>
-            <footer><button class="dialog-cancel" type="button">Cancel</button><button class="dialog-submit" type="submit">Save feedback</button></footer>
+            <header class="feedback-header"><div><h2>Record Interview Feedback</h2><p class="feedback-candidate" id="feedbackCandidate"></p></div><button class="dialog-close" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <div class="feedback-fields">
+                <div class="feedback-rating-field">
+                    <span class="feedback-field-label">Overall rating</span>
+                    <div class="star-rating" role="radiogroup" aria-label="Overall rating">
+                        <button type="button" role="radio" aria-checked="false" aria-label="1 star" data-rating="1"><i class="bi bi-star"></i></button>
+                        <button type="button" role="radio" aria-checked="false" aria-label="2 stars" data-rating="2"><i class="bi bi-star"></i></button>
+                        <button type="button" role="radio" aria-checked="false" aria-label="3 stars" data-rating="3"><i class="bi bi-star"></i></button>
+                        <button type="button" role="radio" aria-checked="false" aria-label="4 stars" data-rating="4"><i class="bi bi-star"></i></button>
+                        <button type="button" role="radio" aria-checked="false" aria-label="5 stars" data-rating="5"><i class="bi bi-star"></i></button>
+                    </div>
+                    <input name="rating" type="hidden">
+                    <span class="feedback-rating-error" id="feedbackRatingError" role="alert" hidden>Select an overall rating.</span>
+                </div>
+                <label>Outcome<select name="outcome" required><option value="">Select outcome...</option><option value="Yes">Move forward</option><option value="No">Do not move forward</option><option value="Maybe">Needs discussion</option></select></label>
+                <label>Interviewer notes<textarea name="notes" rows="2" placeholder="What stood out in this round?"></textarea></label>
+                <div class="feedback-notice"><i class="bi bi-person"></i><span>Submitting marks this interview as completed. Nothing is emailed — no ATS or meeting platform is connected in this demo.</span></div>
+            </div>
+            <footer class="feedback-footer"><button class="dialog-cancel" type="button">Cancel</button><button class="dialog-submit" type="submit">Save Feedback</button></footer>
         </form>
     </dialog>
 
@@ -154,6 +167,6 @@
             <footer><button class="dialog-submit" type="submit">Done</button></footer>
         </form>
     </dialog>
-    <script src="../script/interviews.js"></script>
+    <script src="../script/interviews.js?v=6"></script>
 </body>
 </html>

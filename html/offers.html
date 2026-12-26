@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="../css/dashboard.css" rel="stylesheet">
-    <link href="../css/offers.css" rel="stylesheet">
+    <link href="../css/offers.css?v=6" rel="stylesheet">
 </head>
 <body>
     <div class="dashboard-shell offers-layout" id="dashboardShell">
@@ -117,31 +117,32 @@
 
     <dialog class="offer-dialog" id="offerDialog">
         <form id="offerForm">
-            <header><div><span class="dialog-icon"><i class="bi bi-file-earmark-plus"></i></span><h2 id="offerDialogTitle">Create offer</h2></div><button class="dialog-close" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <header><div class="offer-dialog-heading"><span class="dialog-icon"><i class="bi bi-file-earmark-plus"></i></span><div><h2 id="offerDialogTitle">Create offer</h2><p id="offerDialogSubtitle"></p></div></div><button class="dialog-close" type="button" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
             <div class="offer-form-grid">
-                <label>Candidate name<input name="candidate" required maxlength="80" placeholder="Candidate full name"></label>
-                <label>Job title<input name="role" required maxlength="100" placeholder="e.g. Senior Product Designer"></label>
-                <label>Department<input name="department" required maxlength="80" placeholder="e.g. Product"></label>
-                <label>Employment type<select name="type"><option>Full-time</option><option>Contract</option><option>Part-time</option></select></label>
-                <label>Annual salary (optional for hourly offers)<input name="salary" type="number" min="0" step="1000" placeholder="150000"></label>
-                <label>Hourly rate (optional)<input name="hourlyRate" type="number" min="0" step="1" placeholder="135"></label>
-                <label>Annual bonus<input name="bonus" type="number" min="0" step="500" placeholder="10000"></label>
-                <label>RSUs vesting over 4 years<input name="rsu" type="number" min="0" step="0.01" placeholder="0.04"></label>
-                <label>Approver<input name="approver" required maxlength="80" placeholder="Approver name"></label>
-                <label>Drafted date<input name="draftedDate" type="date" required value="2026-12-25"></label>
+                <label class="offer-field-candidate">Candidate<input name="candidate" required maxlength="80" placeholder="Candidate full name"></label>
+                <label class="offer-field-approver">Approver<input name="approver" required maxlength="80" placeholder="Approver name"></label>
+                <label class="offer-field-role">Job<select name="role" required><option value="" selected disabled>Select a job...</option><option>Senior Data Scientist</option><option>Frontend Engineer - React</option><option>Director of Marketing</option><option value="__other">Other...</option></select></label>
+                <label class="offer-field-custom-role" hidden>Job title<input name="customRole" maxlength="100" placeholder="Enter a job title"></label>
+                <label class="offer-field-pay-period">Pay period<select name="payPeriod"><option>Annual</option><option>Monthly</option><option>Hourly</option></select></label>
+                <label class="offer-field-base">Base amount<input name="baseAmount" type="number" min="0" step="1000" placeholder="150000"></label>
+                <label class="offer-field-bonus">Bonus (optional)<input name="bonus" type="number" min="0" step="500" placeholder="10000"></label>
+                <label class="offer-field-equity">Equity note (optional)<input name="equityNote" maxlength="160" placeholder="e.g. 0.05% RSUs vesting over 4 years"></label>
+                <label class="offer-field-department">Department<input name="department" maxlength="80" placeholder="e.g. Product"></label>
+                <label class="offer-field-type">Employment type<select name="type"><option>Full-time</option><option>Contract</option><option>Part-time</option></select></label>
+                <label class="offer-field-drafted-date">Drafted date<input name="draftedDate" type="date" required value="2026-12-25"></label>
             </div>
-            <label>Notes<textarea name="notes" rows="3" placeholder="Optional offer notes"></textarea></label>
+            <label class="offer-field-notes">Notes<textarea name="notes" rows="3" placeholder="Optional offer notes"></textarea></label>
             <footer><button class="dialog-cancel" type="button">Cancel</button><button class="dialog-submit" type="submit">Save as draft</button></footer>
         </form>
     </dialog>
 
     <dialog class="offer-dialog offer-details-dialog" id="offerDetailsDialog">
         <form method="dialog">
-            <header><div><span class="dialog-icon"><i class="bi bi-person-vcard"></i></span><h2 id="detailsTitle">Offer details</h2></div><button class="dialog-close" type="submit" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
+            <header><div><h2 id="detailsTitle">Offer details</h2><p id="detailsSubtitle"></p></div><button class="dialog-close" type="submit" aria-label="Close"><i class="bi bi-x-lg"></i></button></header>
             <div class="offer-details-body" id="offerDetailsBody"></div>
-            <footer><button class="dialog-submit" type="submit">Done</button></footer>
+            <footer><button class="dialog-cancel" type="button">Close</button><button class="dialog-submit" type="button" id="detailsEditButton"><i class="bi bi-pencil"></i> Edit Offer</button></footer>
         </form>
     </dialog>
-    <script src="../script/offers.js"></script>
+    <script src="../script/offers.js?v=6"></script>
 </body>
 </html>

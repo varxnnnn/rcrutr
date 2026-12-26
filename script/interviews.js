@@ -188,15 +188,19 @@ function renderInterviews() {
 
 function openFeedback(interview) {
     feedbackInterviewId = interview.id;
-    document.getElementById("feedbackCandidate").textContent = `${interview.candidate} · ${interview.round}`;
+    const interviewDate = dateAtNoon(interview.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+    document.getElementById("feedbackCandidate").textContent = `${interview.candidate} · ${interview.round} · ${interviewDate}`;
     feedbackForm.elements.rating.value = interview.rating || "";
     feedbackForm.elements.outcome.value = interview.outcome || "";
     feedbackForm.elements.notes.value = interview.notes || "";
+    document.getElementById("feedbackRatingError").hidden = true;
+    updateFeedbackStars(Number(interview.rating) || 0);
     feedbackDialog.showModal();
 }
 
 function openSchedule(interview) {
     editingInterviewId = interview ? interview.id : null;
+    scheduleDialog.classList.toggle("is-rescheduling", Boolean(interview));
     scheduleForm.reset();
     scheduleForm.elements.date.value = interview ? interview.date : today;
     scheduleForm.elements.time.value = interview ? toTimeInput(interview.time) : "10:30";
@@ -208,8 +212,22 @@ function openSchedule(interview) {
         scheduleForm.elements.interviewer.value = interview.interviewer;
         scheduleForm.elements.round.value = interview.round;
     }
-    document.getElementById("scheduleDialogTitle").textContent = interview ? "Reschedule interview" : "Schedule interview";
+    document.getElementById("scheduleDialogTitle").textContent = interview ? "Reschedule Interview" : "Schedule interview";
+    document.getElementById("scheduleDialogSubtitle").textContent = interview
+        ? `${interview.candidate} · ${interview.round} · currently ${dateAtNoon(interview.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" })}, ${interview.time}`
+        : "";
+    document.getElementById("scheduleSubmit").textContent = interview ? "Reschedule Interview" : "Save interview";
     scheduleDialog.showModal();
+}
+
+function updateFeedbackStars(rating) {
+    document.querySelectorAll(".star-rating [data-rating]").forEach(function(button) {
+        const selected = Number(button.dataset.rating) <= rating;
+        button.setAttribute("aria-checked", String(Number(button.dataset.rating) === rating));
+        button.tabIndex = Number(button.dataset.rating) === (rating || 1) ? 0 : -1;
+        button.classList.toggle("is-selected", selected);
+        button.querySelector("i").className = selected ? "bi bi-star-fill" : "bi bi-star";
+    });
 }
 
 function toTimeInput(time) {
@@ -268,13 +286,38 @@ scheduleForm.addEventListener("submit", function(event) {
 
 feedbackForm.addEventListener("submit", function(event) {
     event.preventDefault();
+    if (!feedbackForm.elements.rating.value) {
+        document.getElementById("feedbackRatingError").hidden = false;
+        document.querySelector(".star-rating [data-rating='1']").focus();
+        return;
+    }
     const interview = interviews.find(function(item) { return item.id === feedbackInterviewId; });
     if (!interview) return;
     interview.rating = Number(feedbackForm.elements.rating.value);
     interview.outcome = feedbackForm.elements.outcome.value;
     interview.notes = feedbackForm.elements.notes.value.trim();
+    interview.status = "completed";
     feedbackDialog.close();
     renderInterviews();
+});
+
+document.querySelector(".star-rating").addEventListener("click", function(event) {
+    const button = event.target.closest("[data-rating]");
+    if (!button) return;
+    feedbackForm.elements.rating.value = button.dataset.rating;
+    document.getElementById("feedbackRatingError").hidden = true;
+    updateFeedbackStars(Number(button.dataset.rating));
+});
+
+document.querySelector(".star-rating").addEventListener("keydown", function(event) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const current = Number(feedbackForm.elements.rating.value) || 1;
+    const next = event.key === "Home" ? 1 : event.key === "End" ? 5 : Math.min(5, Math.max(1, current + (event.key === "ArrowRight" ? 1 : -1)));
+    feedbackForm.elements.rating.value = String(next);
+    document.getElementById("feedbackRatingError").hidden = true;
+    updateFeedbackStars(next);
+    document.querySelector(`.star-rating [data-rating="${next}"]`).focus();
 });
 
 document.querySelector(".interview-tabs").addEventListener("click", function(event) {

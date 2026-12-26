@@ -1,8 +1,16 @@
 const offers = [
     {
         id: 1, candidate: "Nina Patel", role: "Senior Data Scientist", department: "Data",
-        type: "Full-time", salary: 158000, bonus: 12000, rsu: 0.05, approver: "Sarah Jenkins",
-        draftedDate: "2026-09-18", status: "accepted", notes: ""
+        type: "Full-time", payPeriod: "Annual", salary: 158000, bonus: 12000, rsu: 0.05,
+        equityNote: "0.05% RSUs vesting over 4 years", approver: "Sarah Jenkins",
+        draftedDate: "2026-09-18", status: "accepted",
+        notes: "Start date Nov 2. Signing bonus not requested for this requisition.",
+        history: [
+            { title: "Offer drafted", date: "Sep 18, 2026" },
+            { title: "Submitted to Sarah Jenkins for approval", date: "Sep 19, 2026" },
+            { title: "Approved and marked sent to candidate", date: "Sep 20, 2026" },
+            { title: "Candidate accepted (recorded locally)", date: "Sep 24, 2026" }
+        ]
     },
     {
         id: 2, candidate: "Priya Shah", role: "Frontend Engineer - React", department: "Engineering",
@@ -36,6 +44,7 @@ let selectedStatus = "all";
 let editingOfferId = null;
 let nextOfferId = 6;
 let toastTimer;
+let detailsOfferId = null;
 
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, function(character) {
@@ -61,9 +70,9 @@ function compensationSummary(offer) {
     if (offer.hourlyRate) {
         return `${formatMoney(offer.hourlyRate)}/hr · ${offer.notes ? escapeHTML(offer.notes) : "Hourly contract rate"}`;
     }
-    const salary = `${formatMoney(offer.salary)}/yr`;
+    const salary = `${formatMoney(offer.salary)}/${offer.payPeriod === "Monthly" ? "mo" : "yr"}`;
     const bonus = offer.bonus ? ` + ${formatMoney(offer.bonus)} bonus` : "";
-    const rsu = offer.rsu ? ` · ${Number(offer.rsu).toLocaleString("en-US", { maximumFractionDigits: 2 })}% RSUs vesting over 4 years` : "";
+    const rsu = offer.equityNote ? ` · ${escapeHTML(offer.equityNote)}` : offer.rsu ? ` · ${Number(offer.rsu).toLocaleString("en-US", { maximumFractionDigits: 2 })}% RSUs vesting over 4 years` : "";
     return `${salary}${bonus}${rsu}`;
 }
 
@@ -149,29 +158,68 @@ function renderOffers() {
 function openOfferForm(offer) {
     editingOfferId = offer ? offer.id : null;
     offerForm.reset();
+    const roleSelect = offerForm.elements.role;
     if (offer) {
-        Object.keys(offer).forEach(function(key) {
-            if (offerForm.elements[key]) offerForm.elements[key].value = offer[key];
-        });
+        if (!Array.from(roleSelect.options).some(function(option) { return option.value === offer.role; })) {
+            roleSelect.add(new Option(offer.role, offer.role));
+        }
+        offerForm.elements.candidate.value = offer.candidate;
+        roleSelect.value = offer.role;
+        offerForm.elements.payPeriod.value = offer.payPeriod || (offer.hourlyRate ? "Hourly" : "Annual");
+        offerForm.elements.baseAmount.value = offer.hourlyRate || offer.salary || "";
+        offerForm.elements.bonus.value = offer.bonus || "";
+        offerForm.elements.equityNote.value = offer.equityNote || (offer.rsu ? `${Number(offer.rsu).toLocaleString("en-US", { maximumFractionDigits: 2 })}% RSUs vesting over 4 years` : "");
+        offerForm.elements.department.value = offer.department;
+        offerForm.elements.type.value = offer.type;
+        offerForm.elements.approver.value = offer.approver;
+        offerForm.elements.draftedDate.value = offer.draftedDate;
+        offerForm.elements.notes.value = offer.notes || "";
     } else {
         offerForm.elements.draftedDate.value = new Date().toISOString().slice(0, 10);
+        offerForm.elements.payPeriod.value = "Annual";
+        offerForm.elements.type.value = "Full-time";
     }
-    document.getElementById("offerDialogTitle").textContent = offer ? "Edit offer" : "Create offer";
+    offerDialog.classList.toggle("is-editing", Boolean(offer));
+    document.getElementById("offerDialogTitle").textContent = offer ? "Edit Offer" : "Create offer";
+    document.getElementById("offerDialogSubtitle").textContent = offer ? "Update the terms of this offer." : "";
+    offerForm.querySelector(".dialog-submit").textContent = offer ? "Save Changes" : "Save as draft";
+    updateCustomRoleField();
     offerDialog.showModal();
 }
 
+function updateCustomRoleField() {
+    const isCustomRole = offerForm.elements.role.value === "__other";
+    const customRoleField = offerForm.querySelector(".offer-field-custom-role");
+    customRoleField.hidden = !isCustomRole;
+    offerForm.elements.customRole.required = isCustomRole;
+    if (!isCustomRole) offerForm.elements.customRole.value = "";
+}
+
 function openOfferDetails(offer) {
-    document.getElementById("detailsTitle").textContent = `${offer.candidate} · Offer details`;
+    detailsOfferId = offer.id;
+    const statusLabel = offer.status === "awaiting" ? "Awaiting Response" : offer.status.charAt(0).toUpperCase() + offer.status.slice(1);
+    const baseAmount = offer.hourlyRate ? `${formatMoney(offer.hourlyRate)}/hr` : `${formatMoney(offer.salary)}/yr`;
+    const bonus = offer.bonus ? ` + ${formatMoney(offer.bonus)} bonus` : "";
+    const equity = offer.equityNote || (offer.rsu ? `${Number(offer.rsu).toLocaleString("en-US", { maximumFractionDigits: 2 })}% RSUs vesting over 4 years` : "");
+    const compensationDetails = `${offer.hourlyRate ? `${formatMoney(offer.hourlyRate)} hourly rate` : `${formatMoney(offer.salary)} base`}${offer.bonus ? ` + ${formatMoney(offer.bonus)} bonus` : ""}${equity ? ` · ${equity}` : ""}`;
+    const history = offer.history || [{ title: "Offer drafted", date: formatDraftedDate(offer.draftedDate) }];
+    document.getElementById("detailsTitle").textContent = `${offer.candidate} — Offer`;
+    document.getElementById("detailsSubtitle").textContent = `${offer.role} · ${statusLabel}`;
     document.getElementById("offerDetailsBody").innerHTML = `
-        <div><span>Role</span><strong>${escapeHTML(offer.role)}</strong></div>
-        <div><span>Department</span><strong>${escapeHTML(offer.department)}</strong></div>
-        <div><span>Employment type</span><strong>${escapeHTML(offer.type)}</strong></div>
-        <div><span>Base compensation</span><strong>${offer.hourlyRate ? `${formatMoney(offer.hourlyRate)}/hr` : `${formatMoney(offer.salary)}/yr`}</strong></div>
-        <div><span>Annual bonus</span><strong>${offer.bonus ? formatMoney(offer.bonus) : "—"}</strong></div>
-        <div><span>RSUs</span><strong>${offer.rsu ? `${escapeHTML(offer.rsu)}% over 4 years` : "—"}</strong></div>
-        <div><span>Approver</span><strong>${escapeHTML(offer.approver)}</strong></div>
-        <div><span>Status</span><strong>${escapeHTML(offer.status === "awaiting" ? "Awaiting Response" : offer.status)}</strong></div>
-        ${offer.notes ? `<div class="details-notes"><span>Notes</span><strong>${escapeHTML(offer.notes)}</strong></div>` : ""}`;
+        <section class="offer-compensation-banner">
+            <span class="offer-compensation-icon"><i class="bi bi-cash-coin"></i></span>
+            <span class="offer-compensation-copy"><strong>${baseAmount}${bonus}</strong><small>${escapeHTML(compensationDetails)}</small></span>
+            <button type="button" class="offer-candidate-button" data-offer-action="view-candidate">View Candidate</button>
+        </section>
+        <div class="offer-detail-meta">
+            <div><span>APPROVER</span><strong>${escapeHTML(offer.approver)}</strong></div>
+            <div><span>CREATED</span><strong>${formatDraftedDate(offer.draftedDate)}</strong></div>
+        </div>
+        ${offer.notes ? `<section class="offer-detail-notes"><h3>Notes</h3><p>${escapeHTML(offer.notes)}</p></section>` : ""}
+        <p class="offer-local-notice">${offer.status === "accepted" ? "Accepted locally — no e-sign, onboarding, or HCM integration is connected." : "Offer activity is recorded locally — no e-sign or email integration is connected."}</p>
+        <section class="offer-history"><h3>History</h3><ol>${history.map(function(item) {
+            return `<li><span>${escapeHTML(item.title)}</span><time>${escapeHTML(item.date)}</time></li>`;
+        }).join("")}</ol></section>`;
     detailsDialog.showModal();
 }
 
@@ -206,18 +254,28 @@ document.querySelector(".create-offer").addEventListener("click", function() { o
 offerForm.addEventListener("submit", function(event) {
     event.preventDefault();
     const values = new FormData(offerForm);
+    const selectedRole = values.get("role");
+    const role = selectedRole === "__other" ? values.get("customRole").trim() : selectedRole;
+    if (!role) {
+        offerForm.elements.role.focus();
+        return;
+    }
     const isNewOffer = editingOfferId === null;
     const offer = isNewOffer
         ? { id: nextOfferId++, status: "draft" }
         : offers.find(function(item) { return item.id === editingOfferId; });
     offer.candidate = values.get("candidate").trim();
-    offer.role = values.get("role").trim();
-    offer.department = values.get("department").trim();
-    offer.type = values.get("type");
-    offer.salary = Number(values.get("salary")) || 0;
-    offer.hourlyRate = Number(values.get("hourlyRate")) || 0;
+    offer.role = role.trim();
+    offer.department = values.get("department").trim() || (offer.role.includes("Engineer") ? "Engineering" : offer.role.includes("Marketing") ? "Marketing" : "Data");
+    offer.type = values.get("type") || "Full-time";
+    offer.payPeriod = values.get("payPeriod");
+    const baseAmount = Number(values.get("baseAmount")) || 0;
+    offer.salary = offer.payPeriod === "Hourly" ? 0 : baseAmount;
+    offer.hourlyRate = offer.payPeriod === "Hourly" ? baseAmount : 0;
     offer.bonus = Number(values.get("bonus")) || 0;
-    offer.rsu = Number(values.get("rsu")) || 0;
+    offer.equityNote = values.get("equityNote").trim();
+    const rsuMatch = offer.equityNote.match(/^\s*(\d+(?:\.\d+)?)\s*%/);
+    offer.rsu = rsuMatch ? Number(rsuMatch[1]) : 0;
     offer.approver = values.get("approver").trim();
     offer.draftedDate = values.get("draftedDate");
     offer.notes = values.get("notes").trim();
@@ -247,6 +305,7 @@ document.querySelector(".offer-tabs").addEventListener("click", function(event) 
 });
 
 searchInput.addEventListener("input", renderOffers);
+offerForm.elements.role.addEventListener("change", updateCustomRoleField);
 offerList.addEventListener("click", function(event) {
     const button = event.target.closest("[data-offer-action]");
     if (!button) return;
@@ -274,6 +333,20 @@ offerList.addEventListener("click", function(event) {
         renderOffers();
         showOfferToast("Approver nudge recorded locally; no message was sent.");
     }
+});
+
+document.getElementById("detailsEditButton").addEventListener("click", function() {
+    const offer = offers.find(function(item) { return item.id === detailsOfferId; });
+    if (!offer) return;
+    detailsDialog.close();
+    openOfferForm(offer);
+});
+
+document.getElementById("offerDetailsBody").addEventListener("click", function(event) {
+    if (!event.target.closest("[data-offer-action='view-candidate']")) return;
+    const offer = offers.find(function(item) { return item.id === detailsOfferId; });
+    if (!offer) return;
+    window.location.href = `candidate-profile.html?${new URLSearchParams({ candidate: offer.candidate, title: offer.role })}`;
 });
 
 const shell = document.getElementById("dashboardShell");
