@@ -60,7 +60,7 @@ document.querySelector(".jobs-export").addEventListener("click", function() {
         ["Requisition", "Role", "Owner", "Location", "Sourced", "Applied", "Interviews", "Offers"],
         ["REQ-104", "Senior Data Scientist", "Renee Dalton", "Austin, TX", "182", "8", "2", "1"],
         ["REQ-102", "Frontend Engineer - React", "Mark Stevens", "Remote", "405", "42", "12", "3"],
-        ["REQ-108", "Director of Marketing", "Sarah Connor", "Austin, TX", "25", "0", "0", "0"]
+        ["REQ-108", "Director of Marketing", "Sarah Connor", "Austin, TX", "25", "8", "3", "0"]
     ];
     const csv = rows.map(function(row) {
         return row.map(function(value) {
