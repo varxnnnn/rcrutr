@@ -49,9 +49,9 @@ if (!serializedCampaign) {
         pauseButton.querySelector("i").className = campaign.status === "active" ? "bi bi-pause" : campaign.status === "paused" ? "bi bi-play" : "bi bi-send";
     }
 
-    function metricCard(icon, color, title, value, tag, footnote, chart) {
+    function metricCard(icon, color, title, value, tag, footnote, chart, tagStyle) {
         return '<article class="detail-metric-card">' +
-            '<div class="detail-metric-heading"><span class="detail-metric-icon ' + color + '"><i class="bi ' + icon + '"></i></span><strong>' + title + '</strong><span class="detail-metric-tag ' + color + '">' + tag + '</span></div>' +
+            '<div class="detail-metric-heading"><span class="detail-metric-icon ' + color + '"><i class="bi ' + icon + '"></i></span><strong>' + title + '</strong><span class="detail-metric-tag ' + (tagStyle || color) + '">' + tag + '</span></div>' +
             '<div class="detail-metric-value"><b>' + value + '</b>' + chart + '</div><div class="detail-metric-foot"><span>' + footnote[0] + '</span><strong>' + footnote[1] + '</strong></div>' +
         '</article>';
     }
@@ -84,10 +84,10 @@ if (!serializedCampaign) {
             return '<li><span class="channel-icon ' + channel[4] + '"><i class="bi ' + channel[0] + '"></i></span><div><strong>' + channel[1] + '</strong><small>' + channel[2] + '</small></div><svg viewBox="0 0 82 28" aria-hidden="true"><path d="M2 23 C15 21 16 15 27 18 S42 10 52 13 S65 6 80 4"></path><circle cx="80" cy="4" r="2.5"></circle></svg><span class="channel-rate ' + channel[4] + '"><i class="bi bi-graph-up-arrow"></i> ' + channel[3] + '</span></li>';
         }).join("");
         content.innerHTML = '<div class="detail-metrics-grid">' +
-            metricCard("bi-people", "blue", "Matched Candidates", String(matchedCandidates), "↗ 10 this week", ["Target Hires: 3", "66% goal placed"], '<span class="mini-bar-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>') +
-            metricCard("bi-envelope", "purple", "Campaign Open Rate", openRate + "%", "↗ 12.4%", ["Top Quartile", openedCandidates + " Opened"], '<span class="metric-line purple-line"></span>') +
-            metricCard("bi-chat", "green", "Positive Replies", String(positiveReplies), replyRate + "% rate", ["12 high-intent · 6 review", "+10.8% bench"], '<span class="metric-line green-line"></span>') +
-            metricCard("bi-shield-check", "blue", "Deliverability Health", "99.4%", "Optimal", ["1 Bounced", "SPF Active"], '<span class="deliverability-line"></span>') +
+            metricCard("bi-people", "blue", "Matched Candidates", String(matchedCandidates), "↗ 10 this week", ["Target Hires: 3", "66% goal placed"], '<span class="detail-metric-progress"><i style="width:66%"></i></span>', "green") +
+            metricCard("bi-envelope", "purple", "Campaign Open Rate", openRate + "%", "↗ 12.4%", ["Top Quartile", openedCandidates + " Opened"], '<span class="detail-metric-progress"><i style="width:' + openRate + '%"></i></span>', "green") +
+            metricCard("bi-chat", "green", "Positive Replies", String(positiveReplies), '<i class="bi bi-graph-up-arrow"></i> ' + replyRate + "% rate", ["12 high-intent · 6 review", "+10.8% bench"], '<span class="detail-metric-progress"><i style="width:42%"></i></span>', "plain-trend") +
+            metricCard("bi-shield-check", "blue", "Deliverability Health", "99.4%", "Optimal", ["1 Bounced", "SPF Active"], '<span class="detail-metric-progress"><i style="width:99.4%"></i></span>') +
             '</div><div class="overview-panels"><section class="detail-panel funnel-panel"><header><div><i class="bi bi-funnel"></i><span><strong>Campaign Conversion Funnel</strong><small>Drop-off rates across candidate lifecycle stages</small></span></div><b><i class="bi bi-bullseye"></i> Target: 3 Hires</b></header><div class="funnel-content">' + funnelRows + '</div><aside class="benchmark-note"><i class="bi bi-lightbulb"></i><div><strong>Performance Benchmark</strong><p>Current campaign funnel is outperforming engineering benchmarks by +14% in the Austin market.</p></div></aside></section><section class="detail-panel channel-panel"><header><div><i class="bi bi-asterisk"></i><span><strong>Response Rates by Channel</strong><small>Comparative channel telemetry &amp; engagement</small></span></div></header><ul>' + channelRows + '</ul></section></div>';
     }
 
@@ -212,7 +212,7 @@ if (!serializedCampaign) {
     const shell = document.getElementById("dashboardShell");
     const sidebarToggle = document.querySelector(".sidebar-toggle");
     const compactLayout = window.matchMedia("(max-width: 1000px)");
-    let manuallyCollapsed = false;
+    let manuallyCollapsed = true;
 
     function updateSidebar() {
         const compact = compactLayout.matches;
