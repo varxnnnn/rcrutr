@@ -9,6 +9,7 @@ const candidates = [
     {
         name: "Daniel Kim", initials: "DK", color: "avatar-blue", stage: "screening", status: "Open to work", id: "RC-402",
         location: "Dallas, Texas, United States", score: 92, matchCount: "4/5 Match",
+        workflow: "ai-screen", title: "Data Analyst", company: "Viridian Analytics", email: "daniel.kim@gmail.com", phone: "+1 512 555 0187",
         skills: [["Data Scientist", true], ["3yr 3mo total experience", true], ["US Citizen", true], ["Texas (Hybrid)", true], ["Python & Machine Learning", false]],
         career: [["V", "Data Analyst", "Viridian Analytics", "Jan 2023 - Present (2yr 8mo) · Full-time", "career-green"], ["P", "Junior Data Scientist", "Planter", "Jun 2021 - Dec 2022 (1yr 6mo) · Full-time", "career-orange"]],
         education: [["B", "B.S. Computer Science", "UC Berkeley", "2017 - 2021"]]
@@ -16,13 +17,23 @@ const candidates = [
     {
         name: "Maya Patel", initials: "MP", color: "avatar-coral", stage: "technical", status: "Interview completed", id: "RC-403",
         location: "Austin, Texas, United States", score: 96, matchCount: "5/5 Match",
+        workflow: "interview", title: "Staff Machine Learning Engineer", company: "Acme AI", email: "maya.patel@gmail.com", phone: "+1 512 555 0142",
         skills: [["Staff ML Engineer", true], ["7+ years experience", true], ["US Citizen", true], ["Austin (Hybrid)", true], ["Distributed ML systems", true]],
         career: [["A", "Staff Machine Learning Engineer", "Acme AI", "Feb 2022 - Present (3yr 7mo) · Full-time", "career-purple"], ["N", "Senior Software Engineer", "Northstar Labs", "Jul 2018 - Jan 2022 (3yr 7mo) · Full-time", "career-green"]],
         education: [["T", "M.S. Computer Science", "The University of Texas at Austin", "2016 - 2018"]]
     },
     {
+        name: "Sofia Martinez", initials: "SM", color: "avatar-violet", stage: "technical", status: "HR review passed", id: "RC-408",
+        location: "Austin, Texas, United States", score: 100, matchCount: "5/5 Match",
+        workflow: "review", title: "Lead Data Scientist", company: "Acme AI", email: "sofia.martinez@gmail.com", phone: "+1 512 555 0184",
+        skills: [["Lead Data Scientist", true], ["8+ years experience", true], ["US Citizen", true], ["Austin (Hybrid)", true], ["Distributed ML systems", true]],
+        career: [["A", "Lead Data Scientist", "Acme AI", "Jan 2022 - Present · Full-time", "career-purple"]],
+        education: [["T", "M.S. Computer Science", "The University of Texas at Austin", "2014 - 2016"]]
+    },
+    {
         name: "Elena Brooks", initials: "EB", color: "avatar-aqua", stage: "technical", status: "Executive clearance", id: "RC-405",
         location: "Austin, Texas, United States", score: 100, matchCount: "5/5 Match",
+        workflow: "executive", title: "Senior Data Scientist", company: "Accenture", email: "elena.brooks@gmail.com", phone: "+1 512 555 0176",
         skills: [["Senior Data Scientist", true], ["3yr 3mo total experience", true], ["US Citizen", true], ["Austin, TX Market", true], ["Python & Machine Learning", true]],
         career: [["A", "Data Scientist", "Accenture", "May 2025 - Present (2yr 4mo) · Full-time", "career-purple"], ["D", "Data Analyst", "Deloitte", "Jun 2023 - Apr 2024 (11mo) · Contractor", "career-dark"]],
         education: [["F", "M.S. Computer Science", "Florida State University", "2022 - 2024"]]
@@ -30,6 +41,7 @@ const candidates = [
     {
         name: "Priya Shah", initials: "PS", color: "avatar-violet", stage: "offer", status: "Offer package ready", id: "RC-406",
         location: "Austin, Texas, United States", score: 98, matchCount: "5/5 Match",
+        workflow: "counteroffer", title: "Lead Data Scientist", company: "Accenture", email: "priya.shah@gmail.com", phone: "+1 512 555 0168",
         skills: [["Lead Data Scientist", true], ["8+ years experience", true], ["US Citizen", true], ["Austin, TX", true], ["Python & Machine Learning", true]],
         career: [["A", "Lead Data Scientist", "Accenture", "Apr 2021 - Present (4yr 6mo) · Full-time", "career-purple"], ["O", "Senior Data Scientist", "Orbit Systems", "Sep 2017 - Mar 2021 (3yr 7mo) · Full-time", "career-green"]],
         education: [["I", "M.S. Data Science", "Illinois Institute of Technology", "2015 - 2017"]]
@@ -46,6 +58,14 @@ const candidates = [
         location: "Austin, Texas, United States", score: 94, matchCount: "5/5 Match",
         skills: [["Applied Scientist", true], ["6yr 8mo total experience", true], ["US Citizen", true], ["Austin (Hybrid)", true], ["Python & Deep Learning", true]],
         career: [["N", "Applied Scientist", "Nova Research", "Jan 2022 - Present · Full-time", "career-green"], ["C", "Research Engineer", "Cobalt", "Jun 2019 - Dec 2021 · Full-time", "career-dark"]],
+        education: [["G", "M.S. Computer Science", "Georgia Institute of Technology", "2017 - 2019"]]
+    },
+    {
+        name: "Nina Patel", initials: "NP", color: "avatar-mint", stage: "onboarding", status: "Offer accepted", id: "RC-409",
+        location: "Austin, Texas, United States", score: 98, matchCount: "5/5 Match",
+        workflow: "onboarding", title: "Lead Data Scientist", company: "RCRUTR Technologies", email: "nina.patel@gmail.com", phone: "+1 512 555 0191",
+        skills: [["Lead Data Scientist", true], ["6+ years experience", true], ["US Citizen", true], ["Austin (Hybrid)", true], ["Python & Deep Learning", true]],
+        career: [["R", "Lead Data Scientist", "RCRUTR Technologies", "Offer accepted · Full-time", "career-purple"]],
         education: [["G", "M.S. Computer Science", "Georgia Institute of Technology", "2017 - 2019"]]
     }
 ];
@@ -65,6 +85,7 @@ function escapeHTML(value) {
 }
 
 function renderCandidate(candidate, index) {
+    const profileUrl = "candidate-profile.html?" + new URLSearchParams({ profile: JSON.stringify(candidate) }).toString();
     const skills = candidate.skills.map(function(skill) {
         return `<li class="${skill[1] ? "skill-match" : "skill-missing"}"><i class="bi ${skill[1] ? "bi-check-circle" : "bi-circle"}"></i>${escapeHTML(skill[0])}</li>`;
     }).join("");
@@ -88,7 +109,7 @@ function renderCandidate(candidate, index) {
                 <div class="candidate-actions">
                     <button class="shortlist-button" type="button" aria-pressed="false"><i class="bi bi-star"></i> Shortlist</button>
                     <button class="outreach-button" type="button"><i class="bi bi-envelope"></i> Outreach</button>
-                    <button class="profile-button" type="button">View Profile <i class="bi bi-arrow-right"></i></button>
+                    <a class="profile-button" href="${escapeHTML(profileUrl)}">View Profile <i class="bi bi-arrow-right"></i></a>
                 </div>
             </header>
             <div class="candidate-card-body">
