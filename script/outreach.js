@@ -2,9 +2,9 @@ const campaigns = [
     {
         title: "Senior Software Engineer", type: "AI Generated", status: "active",
         description: "Senior Fullstack & Backend engineers across San Francisco & remote tech hubs.",
-        sourced: "234 candidates", touchpoints: "4 emails", replyRate: "28.5%",
-        activity: "Last active 2h ago", ownerLabel: "Sourced by David K.",
-        steps: [["Email 1", "Personalized introduction", "Sent"], ["Email 2", "Role and team overview", "Sent"], ["Email 3", "Follow-up with candidate highlights", "Scheduled"], ["Email 4", "Final check-in", "Scheduled"]]
+        sourced: "174 candidates", touchpoints: "3 emails", replyRate: "10.3%",
+        activity: "Last active 2h ago", ownerLabel: "Owner: Renee Dalton",
+        steps: [["Email 1", "Initial Outreach", "Sent"], ["Email 2", "Follow up", "Scheduled"], ["Email 3", "Final follow-up", "Scheduled"]]
     },
     {
         title: "Product Design - Summer Cohort", type: "Template", status: "active",
@@ -45,13 +45,9 @@ function escapeHTML(value) {
 
 function renderCampaign(campaign, index) {
     const statusLabels = { active: "Active", paused: "Paused", draft: "Draft" };
-    const actionText = campaign.status === "paused" ? "Resume Outreach" : campaign.status === "draft" ? "Publish sequence" : "View Touch Point Steps";
-    const steps = campaign.steps.map(function(step, stepIndex) {
-        return `<li><span class="step-number">${stepIndex + 1}</span><div><strong>${escapeHTML(step[0])}: ${escapeHTML(step[1])}</strong><small>${escapeHTML(step[2])}</small></div></li>`;
-    }).join("");
 
     return `
-        <article class="outreach-card" data-status="${campaign.status}" data-type="${escapeHTML(campaign.type)}">
+        <article class="outreach-card" tabindex="0" role="link" aria-label="Open campaign details for ${escapeHTML(campaign.title)}" data-index="${index}" data-status="${campaign.status}" data-type="${escapeHTML(campaign.type)}">
             <div class="outreach-card-main">
                 <div class="campaign-info">
                     <div class="campaign-title-row"><h2>${escapeHTML(campaign.title)}</h2><span class="campaign-type ${campaign.type.toLowerCase().replace(" ", "-")}">${escapeHTML(campaign.type)}</span><span class="campaign-status ${campaign.status}"><i class="bi bi-circle-fill"></i>${statusLabels[campaign.status]}</span></div>
@@ -65,9 +61,8 @@ function renderCampaign(campaign, index) {
             </div>
             <footer class="outreach-card-footer">
                 <div><span>${escapeHTML(campaign.activity)}</span><i></i><span>${escapeHTML(campaign.ownerLabel)}</span></div>
-                <button class="campaign-action" type="button" data-index="${index}" aria-expanded="false">${actionText}<i class="bi bi-arrow-right"></i></button>
+                <span class="campaign-action">Open Campaign<i class="bi bi-arrow-right"></i></span>
             </footer>
-            <ol class="touchpoint-steps" hidden>${steps}</ol>
         </article>`;
 }
 
@@ -121,21 +116,19 @@ outreachSearch.addEventListener("input", filterCampaigns);
 typeFilter.addEventListener("change", filterCampaigns);
 
 outreachList.addEventListener("click", function(event) {
-    const action = event.target.closest(".campaign-action");
-    if (!action) return;
-    const campaign = campaigns[Number(action.dataset.index)];
-    if (campaign.status !== "active") {
-        campaign.status = "active";
-        campaign.activity = "Last active just now";
-        renderCampaigns();
-        return;
-    }
-    const card = action.closest(".outreach-card");
-    const steps = card.querySelector(".touchpoint-steps");
-    const expanded = action.getAttribute("aria-expanded") === "true";
-    action.setAttribute("aria-expanded", String(!expanded));
-    steps.hidden = expanded;
-    action.innerHTML = `${expanded ? "View Touch Point Steps" : "Hide Touch Point Steps"}<i class="bi bi-arrow-${expanded ? "right" : "up"}"></i>`;
+    const card = event.target.closest(".outreach-card");
+    if (!card) return;
+    const campaign = campaigns[Number(card.dataset.index)];
+    if (!campaign) return;
+    window.location.href = "outreach-detail.html?" + new URLSearchParams({ campaign: JSON.stringify(campaign) }).toString();
+});
+
+outreachList.addEventListener("keydown", function(event) {
+    const card = event.target.closest(".outreach-card");
+    if (!card || (event.key !== "Enter" && event.key !== " ")) return;
+    event.preventDefault();
+    const campaign = campaigns[Number(card.dataset.index)];
+    if (campaign) window.location.href = "outreach-detail.html?" + new URLSearchParams({ campaign: JSON.stringify(campaign) }).toString();
 });
 
 document.querySelector(".outreach-filter-menu").addEventListener("toggle", function() {

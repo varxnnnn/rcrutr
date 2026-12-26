@@ -133,7 +133,9 @@
 .outreach-filter-menu[open] > label { position: absolute; top: 46px; right: 0; display: grid; width: 180px; gap: 7px; padding: 12px; border: 1px solid #e3eaf3; border-radius: 11px; background: #fff; box-shadow: 0 8px 20px #22385b1a; color: #64738a; font-size: 10px; }
 .outreach-filter-menu select { height: 34px; padding: 0 8px; border: 1px solid #e3eaf3; border-radius: 7px; background: #fff; color: #263247; font: inherit; }
 .outreach-list { display: grid; gap: 10px; }
-.outreach-card { overflow: hidden; border: 1px solid #e5ebf3; border-radius: 16px; background: #fff; box-shadow: 0 4px 13px #203b5b09; }
+.outreach-card { overflow: hidden; border: 1px solid #e5ebf3; border-radius: 16px; background: #fff; box-shadow: 0 4px 13px #203b5b09; cursor: pointer; transition: border-color 140ms ease, box-shadow 140ms ease; }
+.outreach-card:hover { border-color: #a9d2ff; box-shadow: 0 6px 16px #2589f51a; }
+.outreach-card:focus-visible { outline: 3px solid #2589f5; outline-offset: 2px; }
 .outreach-card[hidden] { display: none; }
 .outreach-card-main { display: flex; min-height: 86px; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 20px 12px; }
 .campaign-info { flex: 1; min-width: 0; }
