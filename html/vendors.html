@@ -109,6 +109,43 @@
             </div>
         </main>
     </div>
+    <dialog class="vendor-dialog vendor-details-dialog" id="vendorDetailsDialog" aria-labelledby="vendorDetailsTitle">
+        <header>
+            <div>
+                <h2 id="vendorDetailsTitle">Vendor details</h2>
+                <p id="vendorDetailsSubtitle"></p>
+            </div>
+            <button class="vendor-dialog-close" type="button" aria-label="Close vendor details"><i class="bi bi-x-lg"></i></button>
+        </header>
+        <div class="vendor-details-body" id="vendorDetailsBody"></div>
+        <footer>
+            <button class="vendor-dialog-cancel" type="button" data-close-vendor-details>Close</button>
+            <button class="vendor-dialog-submit" type="button" id="editVendorButton"><i class="bi bi-pencil"></i> Edit Details</button>
+        </footer>
+    </dialog>
+    <dialog class="vendor-dialog vendor-edit-dialog" id="vendorEditDialog" aria-labelledby="vendorEditTitle">
+        <form id="vendorEditForm">
+            <header>
+                <div>
+                    <h2 id="vendorEditTitle">Edit Vendor</h2>
+                    <p>Update this partner's profile.</p>
+                </div>
+                <button class="vendor-dialog-close" type="button" aria-label="Close vendor form"><i class="bi bi-x-lg"></i></button>
+            </header>
+            <div class="vendor-edit-fields">
+                <label>Company name<input name="company" required maxlength="100"></label>
+                <label>Primary contact<input name="contact" required maxlength="80"></label>
+                <label>Email<input name="email" type="email" required maxlength="120"></label>
+                <label>Phone<input name="phone" type="tel" required maxlength="30"></label>
+                <label>Specialty<select name="specialty" required></select></label>
+                <label>Status<select name="status" required><option value="connected">Connected</option><option value="paused">Paused</option><option value="review">In Review</option></select></label>
+            </div>
+            <footer>
+                <button class="vendor-dialog-cancel" type="button">Cancel</button>
+                <button class="vendor-dialog-submit" type="submit">Save Changes</button>
+            </footer>
+        </form>
+    </dialog>
     <script src="../script/vendors.js"></script>
 </body>
 </html>
